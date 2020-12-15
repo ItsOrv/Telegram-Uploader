@@ -3,3 +3,7 @@ __pycache__/
 *.egg-info/
 .env
 *.session
+*.session-journal
+logs/
+backups/
+*.log
