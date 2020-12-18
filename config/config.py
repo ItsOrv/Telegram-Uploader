@@ -24,3 +24,8 @@ class Config:
 
     @property
     def super_admin_id(self):
+        return self._super_admin_id
+
+    @property
+    def delete_delay(self):
+        return self._delete_delay
