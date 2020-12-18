@@ -14,3 +14,8 @@ class Config:
 
     @property
     def api_hash(self):
+        return self._api_hash
+
+    @property
+    def bot_token(self):
+        return self._bot_token
