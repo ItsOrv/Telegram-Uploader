@@ -42,3 +42,8 @@ class StartHandlers:
                 await self._handle_admin_start(event)
             else:
                 await self._handle_user_start(event)
+
+        except Exception as e:
+            logger.error(f"Error handling start command for user {user_id}: {e}", exc_info=True)
+            await event.respond(self.constants.user.ERROR)
+
