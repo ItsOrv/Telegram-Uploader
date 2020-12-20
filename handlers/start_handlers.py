@@ -62,3 +62,8 @@ class StartHandlers:
         try:
             logger.debug("Displaying admin panel")
             await event.respond(
+                self.constants.ADMIN_PANEL_MESSAGE,
+                buttons=self.keyboards.get_admin_panel_buttons()
+            )
+        except Exception as e:
+            logger.error(f"Error in admin start: {e}", exc_info=True)
