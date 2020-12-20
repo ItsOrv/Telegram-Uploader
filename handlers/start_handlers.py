@@ -37,3 +37,8 @@ class StartHandlers:
             logger.debug(f"User {user_id} access level: {access_level}")
 
             if access_level == UserRole.SUPER_ADMIN:
+                await self._handle_super_admin_start(event)
+            elif access_level == UserRole.ADMIN:
+                await self._handle_admin_start(event)
+            else:
+                await self._handle_user_start(event)
