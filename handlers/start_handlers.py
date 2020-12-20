@@ -82,3 +82,8 @@ class StartHandlers:
 
     async def _handle_file_download(self, event, file_hash):
         user_id = event.sender_id
+        logger.info(f"File download request: {file_hash} from user {user_id}")
+        try:
+            channels = self.db.get_required_channels()
+            for ch in channels:
+                try:
