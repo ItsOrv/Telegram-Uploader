@@ -47,3 +47,8 @@ class StartHandlers:
             logger.error(f"Error handling start command for user {user_id}: {e}", exc_info=True)
             await event.respond(self.constants.user.ERROR)
 
+    async def _handle_super_admin_start(self, event):
+        try:
+            logger.debug("Displaying super admin panel")
+            await event.respond(
+                self.constants.super_admin.WELCOME,
