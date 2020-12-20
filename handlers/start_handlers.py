@@ -107,3 +107,8 @@ class StartHandlers:
                 await asyncio.sleep(self.config.delete_delay)
                 await self.bot.delete_messages(user_id, sent)
             else:
+                await event.respond(self.constants.file.NOT_FOUND)
+        except Exception as e:
+            logger.error(f"Error in file download: {e}", exc_info=True)
+            await event.respond(self.constants.user.ERROR)
+
