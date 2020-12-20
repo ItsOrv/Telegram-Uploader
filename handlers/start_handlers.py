@@ -127,3 +127,8 @@ class StartHandlers:
         self.db.update_admin_group(admin_id, group_id=group_id)
         await event.respond("گروه اصلی ست شد")
 
+    async def handle_set_backup(self, event):
+        admin_id = event.sender_id
+        group_id = event.chat_id
+        logger.info(f"Setting backup group {group_id} for admin {admin_id}")
+        self.db.update_admin_group(admin_id, backup_group_id=group_id)
