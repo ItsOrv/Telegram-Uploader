@@ -137,3 +137,8 @@ class StartHandlers:
     async def check_subscription_callback(self, event):
         user_id = event.sender_id
         data = event.data.decode('utf-8')
+        file_hash = data.split(':')[1] if ':' in data else None
+        logger.info(f"Subscription check for user {user_id}, file: {file_hash}")
+
+        channels = self.db.get_required_channels()
+        for ch in channels:
