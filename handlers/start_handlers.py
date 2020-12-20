@@ -132,3 +132,8 @@ class StartHandlers:
         group_id = event.chat_id
         logger.info(f"Setting backup group {group_id} for admin {admin_id}")
         self.db.update_admin_group(admin_id, backup_group_id=group_id)
+        await event.respond("گروه بکاپ ست شد")
+
+    async def check_subscription_callback(self, event):
+        user_id = event.sender_id
+        data = event.data.decode('utf-8')
