@@ -21,3 +21,8 @@ class Keyboards:
         return [
             [Button.inline("مدیریت ادمین ها", b"manage_admins")],
             [Button.inline("مدیریت کاربران", b"manage_users")],
+            [Button.inline("مدیریت گروه ها", b"manage_groups")],
+            [Button.inline("مدیریت کانال ها", b"add_mandatory_channel")],
+            [Button.inline("دریافت دیتابیس", b"get_database_file")],
+            [Button.inline("ارسال پیام همگانی", b"send_announcement_super_admin")]
+        ]
