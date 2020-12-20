@@ -27,3 +27,8 @@ class StartHandlers:
                 logger.info(f"New user {user_id} registered")
                 self.db.add_user(user_id)
 
+            start_param = event.message.message.split(' ')[1] if len(event.message.message.split(' ')) > 1 else None
+
+            if start_param:
+                logger.info(f"Start parameter received: {start_param}")
+                return await self._handle_file_download(event, start_param)
