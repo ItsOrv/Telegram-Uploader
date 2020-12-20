@@ -7,3 +7,8 @@ from config.db_manager import DatabaseManager
 from utils.security import check_user_access, UserRole
 from config.logger_config import logger
 
+class StartHandlers:
+    def __init__(self, bot, config, db):
+        logger.info("Initializing StartHandlers")
+        self.bot = bot
+        self.config = config
