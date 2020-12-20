@@ -147,3 +147,8 @@ class StartHandlers:
                     __import__('telethon').tl.functions.channels.GetParticipantRequest(
                         ch['channel_id'], user_id
                     )
+                )
+            except Exception:
+                await event.answer("هنوز عضو نشدی", alert=True)
+                return
+
