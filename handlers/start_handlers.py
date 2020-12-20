@@ -97,3 +97,8 @@ class StartHandlers:
                         self.constants.MANDATORY_JOIN_MESSAGE,
                         buttons=await self._get_channel_buttons(file_hash)
                     )
+                    return
+
+            file_info = self.db.get_file_by_hash(file_hash)
+            if file_info:
+                message = await self.bot.get_messages(file_info['group_id'], ids=int(file_info['file_id']))
