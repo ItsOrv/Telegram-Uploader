@@ -72,3 +72,8 @@ class StartHandlers:
     async def _handle_user_start(self, event):
         try:
             logger.debug("Displaying user panel")
+            await event.respond(
+                self.constants.WELCOME_MESSAGE,
+                buttons=self.keyboards.get_user_buttons()
+            )
+        except Exception as e:
