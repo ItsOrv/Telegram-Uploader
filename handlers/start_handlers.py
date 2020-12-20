@@ -152,3 +152,7 @@ class StartHandlers:
                 await event.answer("هنوز عضو نشدی", alert=True)
                 return
 
+        if file_hash:
+            await self._handle_file_download(event, file_hash)
+        else:
+            await event.answer("عضویت تایید شد", alert=True)
