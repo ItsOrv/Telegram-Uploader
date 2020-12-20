@@ -87,3 +87,8 @@ class StartHandlers:
             channels = self.db.get_required_channels()
             for ch in channels:
                 try:
+                    participant = await self.bot(
+                        __import__('telethon').tl.functions.channels.GetParticipantRequest(
+                            ch['channel_id'], user_id
+                        )
+                    )
