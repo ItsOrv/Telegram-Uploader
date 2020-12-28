@@ -28,3 +28,8 @@ class Save:
                 'uploader_id': user_id
             }
         except Exception as e:
+            logger.error(f"save_file_to_group error: {e}", exc_info=True)
+            raise
+
+    def get_file_info(self, file_hash):
+        return self.db.get_file_by_hash(file_hash)
