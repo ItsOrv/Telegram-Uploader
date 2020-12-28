@@ -14,3 +14,9 @@ class UserStart:
         user = self.db.get_user(user_id)
         if not user:
             self.db.add_user(user_id)
+
+        await event.respond(
+            "سلام! به ربات خوش آمدید.",
+            buttons=self.keyboards.get_user_buttons()
+        )
+
