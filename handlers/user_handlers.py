@@ -9,3 +9,8 @@ class UserStart:
         self.db = db
         self.keyboards = Keyboards(config)
 
+    async def handle_start_user(self, event):
+        user_id = event.sender_id
+        user = self.db.get_user(user_id)
+        if not user:
+            self.db.add_user(user_id)
