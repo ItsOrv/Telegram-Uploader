@@ -25,3 +25,8 @@ class UserStart:
         user_id = event.sender_id
 
         if command == "request_upload_file":
+            await self.request_upload_file_user(event)
+        elif command == "support":
+            await self.support_user(event)
+
+    async def request_upload_file_user(self, event):
