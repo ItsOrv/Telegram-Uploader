@@ -46,3 +46,8 @@ class UserStart:
             buttons=[Button.inline("انصراف", b"cancel")]
         )
 
+    async def cancel(self, event):
+        await event.edit(
+            "لغو شد.",
+            buttons=self.keyboards.get_user_buttons()
+        )
