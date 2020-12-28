@@ -36,3 +36,8 @@ class UserStart:
 
         await self.bot.send_message(
             self.config.super_admin_id,
+            f"درخواست آپلود از کاربر {user_id} (@{username})"
+        )
+        await event.respond("درخواست ارسال شد.")
+
+    async def support_user(self, event):
