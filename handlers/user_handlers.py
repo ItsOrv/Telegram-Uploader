@@ -20,3 +20,8 @@ class UserStart:
             buttons=self.keyboards.get_user_buttons()
         )
 
+    async def handle_user_commands(self, event):
+        command = event.data.decode('utf-8')
+        user_id = event.sender_id
+
+        if command == "request_upload_file":
