@@ -63,3 +63,8 @@ class DatabaseManager:
 
     def get_admin(self, user_id):
         c = self.conn.cursor()
+        c.execute("SELECT * FROM admins WHERE user_id = ?", (user_id,))
+        row = c.fetchone()
+        return {'user_id': row[0], 'group_id': row[1], 'group_backup_id': row[2]} if row else None
+
+    def get_file(self, file_id):
