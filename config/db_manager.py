@@ -48,3 +48,8 @@ class DatabaseManager:
         c = self.conn.cursor()
         c.execute("UPDATE users SET has_access = ? WHERE user_id = ?",
                   (int(has_access), user_id))
+        self.conn.commit()
+
+    def is_admin(self, user_id):
+        c = self.conn.cursor()
+        c.execute("SELECT 1 FROM admins WHERE user_id = ?", (user_id,))
