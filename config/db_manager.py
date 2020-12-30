@@ -28,3 +28,8 @@ class DatabaseManager:
             hash_file TEXT,
             group_id INTEGER,
             admin_id INTEGER,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
+        self.conn.commit()
+
+    def add_user(self, user_id, has_access=False):
