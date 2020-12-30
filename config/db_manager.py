@@ -53,3 +53,8 @@ class DatabaseManager:
     def is_admin(self, user_id):
         c = self.conn.cursor()
         c.execute("SELECT 1 FROM admins WHERE user_id = ?", (user_id,))
+        return bool(c.fetchone())
+
+    def add_admin(self, user_id, group_id=None, group_backup_id=None):
+        c = self.conn.cursor()
+        c.execute("INSERT OR IGNORE INTO admins VALUES (?, ?, ?)",
