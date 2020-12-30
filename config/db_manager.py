@@ -68,3 +68,8 @@ class DatabaseManager:
         return {'user_id': row[0], 'group_id': row[1], 'group_backup_id': row[2]} if row else None
 
     def get_file(self, file_id):
+        c = self.conn.cursor()
+        c.execute("SELECT * FROM files WHERE file_id = ?", (file_id,))
+        row = c.fetchone()
+        if row:
+            return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
