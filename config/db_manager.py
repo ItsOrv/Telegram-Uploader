@@ -8,3 +8,8 @@ class DatabaseManager:
     def __init__(self, db_path='bot.db'):
         self.db_path = db_path
         self.conn = sqlite3.connect(db_path, check_same_thread=False)
+        self._init_db()
+
+    def _init_db(self):
+        c = self.conn.cursor()
+        c.execute("""CREATE TABLE IF NOT EXISTS users (
