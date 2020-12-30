@@ -91,5 +91,10 @@ class DatabaseManager:
                     'group_id': row[3], 'admin_id': row[4]}
         return None
 
+    def add_file_download(self, user_id, file_id):
+        c = self.conn.cursor()
+        c.execute("INSERT INTO downloads (user_id, file_id) VALUES (?, ?)", (user_id, file_id))
+        self.conn.commit()
+
     def get_required_channels(self):
         return []
