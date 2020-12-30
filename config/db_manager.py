@@ -83,3 +83,7 @@ class DatabaseManager:
         if row:
             return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
                     'group_id': row[3], 'admin_id': row[4]}
+        return None
+
+    def get_required_channels(self):
+        return []
