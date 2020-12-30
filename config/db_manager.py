@@ -73,3 +73,8 @@ class DatabaseManager:
         row = c.fetchone()
         if row:
             return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
+                    'group_id': row[3], 'admin_id': row[4]}
+        return None
+
+    def get_file_by_hash(self, file_hash):
+        c = self.conn.cursor()
