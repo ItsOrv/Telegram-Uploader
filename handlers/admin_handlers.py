@@ -13,3 +13,8 @@ class AdminHandlers:
         user_id = event.sender_id
         logger.info(f"Admin panel accessed by {user_id}")
         await event.respond(
+            "پنل مدیریت",
+            buttons=self.keyboards.get_admin_panel_buttons()
+        )
+
+    async def handle_admin_commands(self, event):
