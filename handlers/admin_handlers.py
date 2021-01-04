@@ -38,3 +38,8 @@ class AdminHandlers:
 
         await event.edit("فایل را ارسال کنید:")
 
+    async def delete_file_admin(self, event):
+        await event.edit("هش فایل را ارسال کنید:")
+
+    async def cancel(self, event):
+        await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
