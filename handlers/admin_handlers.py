@@ -28,3 +28,8 @@ class AdminHandlers:
             await self.delete_file_admin(event)
         elif command == "back_to_admin_panel":
             await event.edit("پنل مدیریت", buttons=self.keyboards.get_admin_panel_buttons())
+
+    async def upload_file_admin(self, event):
+        admin_id = event.sender_id
+        admin_info = self.db.get_admin(admin_id)
+        if not admin_info or not admin_info.get('group_id'):
