@@ -33,3 +33,8 @@ class AdminHandlers:
         admin_id = event.sender_id
         admin_info = self.db.get_admin(admin_id)
         if not admin_info or not admin_info.get('group_id'):
+            await event.edit("ابتدا گروه اصلی را ست کنید.")
+            return
+
+        await event.edit("فایل را ارسال کنید:")
+
