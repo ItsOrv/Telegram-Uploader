@@ -8,3 +8,8 @@ class AdminHandlers:
         self.config = config
         self.db = db
         self.keyboards = Keyboards(config)
+
+    async def handle_start_admin(self, event):
+        user_id = event.sender_id
+        logger.info(f"Admin panel accessed by {user_id}")
+        await event.respond(
