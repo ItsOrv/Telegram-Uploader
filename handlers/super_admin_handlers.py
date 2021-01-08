@@ -60,3 +60,8 @@ class SuperAdminHandlers:
         await event.edit("آیدی ادمین را ارسال کنید:",
                          buttons=[Button.inline("انصراف", b"cancel_remove_admin")])
 
+    async def ban_user_prompt(self, event):
+        await event.edit("آیدی کاربر را برای بن کردن ارسال کنید:",
+                         buttons=[Button.inline("انصراف", b"cancel_ban_user")])
+        self.bot.add_event_handler(self._handle_ban_input, __import__('telethon').events.NewMessage(
+            from_users=event.sender_id, incoming=True))
