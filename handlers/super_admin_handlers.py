@@ -28,6 +28,10 @@ class SuperAdminHandlers:
             await self.add_admin(event)
         elif command == "remove_admin":
             await self.remove_admin(event)
+        elif command == "ban_user":
+            await self.ban_user_prompt(event)
+        elif command == "unban_user":
+            await self.unban_user_prompt(event)
 
     async def manage_admins(self, event):
         admins = self.db.get_all_admins() or []
@@ -55,3 +59,4 @@ class SuperAdminHandlers:
     async def remove_admin(self, event):
         await event.edit("آیدی ادمین را ارسال کنید:",
                          buttons=[Button.inline("انصراف", b"cancel_remove_admin")])
+
