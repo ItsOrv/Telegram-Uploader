@@ -35,3 +35,8 @@ class SuperAdminHandlers:
         buttons = [
             [Button.inline("اضافه کردن ادمین", b"add_admin")],
             [Button.inline("حذف ادمین", b"remove_admin")],
+            [Button.inline("برگشت", b"back_to_super_admin_panel")]
+        ]
+        await event.edit(text, buttons=buttons)
+
+    async def manage_users(self, event):
