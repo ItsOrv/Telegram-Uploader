@@ -24,3 +24,9 @@ class SuperAdminHandlers:
             await self.manage_admins(event)
         elif command == "manage_users":
             await self.manage_users(event)
+        elif command == "add_admin":
+            await self.add_admin(event)
+        elif command == "remove_admin":
+            await self.remove_admin(event)
+
+    async def manage_admins(self, event):
