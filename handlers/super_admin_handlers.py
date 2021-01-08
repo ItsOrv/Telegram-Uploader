@@ -9,3 +9,8 @@ class SuperAdminHandlers:
         self.admin_handlers = admin_handlers
         self.db = db
         self.keyboards = Keyboards(config)
+
+    async def handle_super_admin_commands(self, event):
+        command = event.data.decode('utf-8')
+        user_id = event.sender_id
+        logger.info(f"Super admin command: {command} from {user_id}")
