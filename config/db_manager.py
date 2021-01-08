@@ -107,5 +107,10 @@ class DatabaseManager:
         return bool(c.fetchone())
 
     def ban_user(self, user_id, reason=None):
+        c = self.conn.cursor()
+        c.execute("INSERT OR IGNORE INTO banned_users (user_id, ban_reason) VALUES (?, ?)",
+                  (user_id, reason))
+        self.conn.commit()
+
     def get_required_channels(self):
         return []
