@@ -45,3 +45,8 @@ class SuperAdminHandlers:
         buttons = [
             [Button.inline("بن کردن کاربر", b"ban_user")],
             [Button.inline("برگشت", b"back_to_super_admin_panel")]
+        ]
+        await event.edit(text, buttons=buttons)
+
+    async def add_admin(self, event):
+        await event.edit("آیدی کاربر را ارسال کنید:",
