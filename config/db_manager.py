@@ -117,5 +117,10 @@ class DatabaseManager:
         c.execute("DELETE FROM banned_users WHERE user_id = ?", (user_id,))
         self.conn.commit()
 
+    def get_all_admins(self):
+        c = self.conn.cursor()
+        c.execute("SELECT * FROM admins")
+        return c.fetchall()
+
     def get_required_channels(self):
         return []
