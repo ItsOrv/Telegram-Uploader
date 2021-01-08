@@ -112,5 +112,10 @@ class DatabaseManager:
                   (user_id, reason))
         self.conn.commit()
 
+    def unban_user(self, user_id):
+        c = self.conn.cursor()
+        c.execute("DELETE FROM banned_users WHERE user_id = ?", (user_id,))
+        self.conn.commit()
+
     def get_required_channels(self):
         return []
