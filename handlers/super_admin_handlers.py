@@ -14,3 +14,8 @@ class SuperAdminHandlers:
         command = event.data.decode('utf-8')
         user_id = event.sender_id
         logger.info(f"Super admin command: {command} from {user_id}")
+
+        if user_id != self.config.super_admin_id:
+            return
+
+        if command == "back_to_super_admin_panel":
