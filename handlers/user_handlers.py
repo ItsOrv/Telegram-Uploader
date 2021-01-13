@@ -33,6 +33,9 @@ class UserStart:
             from telethon.tl.types import ChannelParticipant
             participant = await self.bot(GetParticipantRequest(channel_id, user_id))
             return isinstance(participant.participant, ChannelParticipant)
+        except Exception:
+            return False
+
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
@@ -41,6 +44,8 @@ class UserStart:
             await self.request_upload_file_user(event)
         elif command == "support":
             await self.support_user(event)
+        elif command.startswith("check_membership:"):
+            file_hash = command.split(":")[1]
 
     async def request_upload_file_user(self, event):
         user = await event.get_sender()
