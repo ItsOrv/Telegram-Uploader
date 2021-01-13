@@ -27,6 +27,12 @@ class UserStart:
             if not await self.is_user_member(user_id, ch['channel_id']):
                 return False
         return True
+
+    async def is_user_member(self, user_id, channel_id):
+        try:
+            from telethon.tl.types import ChannelParticipant
+            participant = await self.bot(GetParticipantRequest(channel_id, user_id))
+            return isinstance(participant.participant, ChannelParticipant)
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
