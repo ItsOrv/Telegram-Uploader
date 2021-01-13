@@ -45,5 +45,10 @@ class AdminHandlers:
     async def delete_file_admin(self, event):
         await event.edit("هش فایل را ارسال کنید:")
 
+    async def add_required_channel(self, event):
+        await event.edit("یوزرنیم کانال را ارسال کنید:")
+
+    async def set_main_group(self, event):
+        group_id = event.chat_id
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
