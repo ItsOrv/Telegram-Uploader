@@ -52,6 +52,11 @@ class UserStart:
 
     async def check_membership_and_send_file(self, event, file_hash):
         user_id = event.sender_id
+        if await self.check_user_membership(user_id):
+            await self.forward_message(file_hash, user_id)
+        else:
+            await event.respond("هنوز عضو کانال نشدی")
+
 
     async def request_upload_file_user(self, event):
         user = await event.get_sender()
