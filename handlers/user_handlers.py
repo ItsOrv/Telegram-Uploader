@@ -57,6 +57,12 @@ class UserStart:
         else:
             await event.respond("هنوز عضو کانال نشدی")
 
+    async def forward_message(self, file_hash, user_id):
+        import asyncio
+        file_info = self.db.get_file_by_hash(file_hash)
+        if file_info:
+            message = await self.bot.get_messages(file_info['group_id'], ids=int(file_info['file_id']))
+            sent = await self.bot.send_message(user_id, message)
 
     async def request_upload_file_user(self, event):
         user = await event.get_sender()
