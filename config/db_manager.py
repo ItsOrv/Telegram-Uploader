@@ -154,5 +154,10 @@ class DatabaseManager:
         c = self.conn.cursor()
         c.execute("INSERT OR IGNORE INTO required_channels (channel_id, channel_username, channel_title, added_by) VALUES (?, ?, ?, ?)",
                   (channel_id, channel_username, channel_title, added_by))
+        self.conn.commit()
+
     def get_required_channels(self):
-        return []
+        c = self.conn.cursor()
+        c.execute("SELECT * FROM required_channels WHERE is_active = 1")
+        rows = c.fetchall()
+        return [{'channel_id': r[1], 'channel_username': r[2], 'channel_title': r[3]} for r in rows]
