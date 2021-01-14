@@ -148,5 +148,11 @@ class DatabaseManager:
         users = c.fetchone()[0]
         c.execute("SELECT COUNT(*) FROM files")
         files = c.fetchone()[0]
+        return {'total_users': users, 'total_files': files}
+
+    def add_required_channel(self, channel_id, channel_username, channel_title, added_by):
+        c = self.conn.cursor()
+        c.execute("INSERT OR IGNORE INTO required_channels (channel_id, channel_username, channel_title, added_by) VALUES (?, ?, ?, ?)",
+                  (channel_id, channel_username, channel_title, added_by))
     def get_required_channels(self):
         return []
