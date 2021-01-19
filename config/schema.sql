@@ -18,6 +18,11 @@ CREATE TABLE IF NOT EXISTS groups_info (
 );
 
 CREATE TABLE IF NOT EXISTS files (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    file_id VARCHAR(255) NOT NULL UNIQUE,
+    hash_file VARCHAR(255),
+    admin_id BIGINT NOT NULL,
+    group_id BIGINT NOT NULL,
 CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY,
     has_access INTEGER DEFAULT 0,
