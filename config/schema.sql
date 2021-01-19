@@ -3,6 +3,11 @@ CREATE DATABASE telegram_uploader;
 USE telegram_uploader;
 
 -- Create tables first without foreign keys
+CREATE TABLE IF NOT EXISTS admins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE,
+    group_id BIGINT,
+    group_backup_id BIGINT
 CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY,
     has_access INTEGER DEFAULT 0,
