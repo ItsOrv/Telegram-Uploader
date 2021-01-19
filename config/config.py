@@ -20,6 +20,11 @@ class Config:
         }
         self._session_file = os.getenv('SESSION_FILE', 'bot_session')
         self._log_file = os.getenv('LOG_FILE', 'logs/bot.log')
+        self._max_file_size = int(os.getenv('MAX_FILE_SIZE', 52428800))
+        self._allowed_file_types = os.getenv('ALLOWED_FILE_TYPES', '').split(',')
+        self._required_channels = os.getenv('REQUIRED_CHANNELS', '').split(',')
+        self._log_level = os.getenv('LOG_LEVEL', 'INFO')
+
 
     @property
     def api_id(self):
