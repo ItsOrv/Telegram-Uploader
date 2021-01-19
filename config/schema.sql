@@ -13,6 +13,11 @@ CREATE TABLE IF NOT EXISTS admins (
 CREATE TABLE IF NOT EXISTS groups_info (
     id INT AUTO_INCREMENT PRIMARY KEY,
     group_id BIGINT NOT NULL UNIQUE,
+    group_name VARCHAR(255) NOT NULL,
+    group_type ENUM('primary', 'backup') NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS files (
 CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY,
     has_access INTEGER DEFAULT 0,
