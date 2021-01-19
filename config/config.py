@@ -82,3 +82,8 @@ class Config:
     @property
     def max_file_size(self):
         return self._max_file_size
+
+    @property
+    def allowed_file_types(self):
+        return self._allowed_file_types
+
