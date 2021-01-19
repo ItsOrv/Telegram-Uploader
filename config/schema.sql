@@ -44,19 +44,18 @@ CREATE TABLE IF NOT EXISTS downloaded_files (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL,
     file_id VARCHAR(255) NOT NULL,
-    user_id INTEGER,
-    file_id TEXT,
     download_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS banned_users (
-    user_id INTEGER PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE,
     ban_reason TEXT,
     ban_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS required_channels (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     channel_id TEXT NOT NULL UNIQUE,
     channel_username TEXT,
     channel_title TEXT,
