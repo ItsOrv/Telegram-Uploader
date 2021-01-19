@@ -42,11 +42,8 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS downloaded_files (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    group_id INTEGER,
-    group_backup_id INTEGER
-);
-
-CREATE TABLE IF NOT EXISTS files (
+    user_id BIGINT NOT NULL,
+    file_id VARCHAR(255) NOT NULL,
     file_id TEXT PRIMARY KEY,
     file_name TEXT,
     hash_file TEXT,
