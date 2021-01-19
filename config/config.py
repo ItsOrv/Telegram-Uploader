@@ -50,3 +50,9 @@ class Config:
     @property
     def delete_delay(self):
         return self._delete_delay
+
+    @property
+    def mysql_host(self):
+        return self._db_config['host']
+
+    @property
