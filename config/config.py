@@ -1,5 +1,7 @@
 import os
+from typing import Optional
 from dotenv import load_dotenv
+from .logger_config import logger
 
 class Config:
     def __init__(self):
@@ -9,6 +11,10 @@ class Config:
         self._bot_token = os.getenv('BOT_TOKEN')
         self._super_admin_id = int(os.getenv('SUPER_ADMIN_ID'))
         self._delete_delay = int(os.getenv('DELETE_DELAY', 30))
+        self._db_config = {
+            'host': os.getenv('MYSQL_HOST', 'localhost'),
+            'port': int(os.getenv('MYSQL_PORT', 3306)),
+            'user': os.getenv('MYSQL_USER', 'telegram'),
 
     @property
     def api_id(self):
