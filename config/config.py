@@ -87,3 +87,8 @@ class Config:
     def allowed_file_types(self):
         return self._allowed_file_types
 
+    @property
+    def required_channels(self):
+        return self._required_channels
+
+    @property
