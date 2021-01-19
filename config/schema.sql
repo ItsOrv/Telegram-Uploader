@@ -28,6 +28,11 @@ CREATE TABLE IF NOT EXISTS files (
     file_size BIGINT NOT NULL,
     download_link TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_files_admin_id (admin_id),
+    INDEX idx_files_group_id (group_id),
+    CONSTRAINT files_admin_fk FOREIGN KEY (admin_id) REFERENCES admins(user_id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY,
     has_access INTEGER DEFAULT 0,
