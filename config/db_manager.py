@@ -78,13 +78,11 @@ class DatabaseManager:
             raise ValueError("user not found")
         if self.is_banned(user_id):
             raise ValueError("already banned")
-        c = self.conn.cursor()
-        c.execute("INSERT INTO banned_users (user_id, ban_reason) VALUES (?, ?)",
-                  (user_id, reason))
-        self.conn.commit()
+        self.execute_query("INSERT INTO banned_users (user_id, ban_reason) VALUES (%s, %s)",
+                          (user_id, reason))
 
     def unban_user(self, user_id):
-        c = self.conn.cursor()
+        if not self.is_banned(user_id):
         c.execute("DELETE FROM banned_users WHERE user_id = ?", (user_id,))
         self.conn.commit()
 
