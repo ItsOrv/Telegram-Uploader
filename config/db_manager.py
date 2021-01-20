@@ -127,7 +127,3 @@ class DatabaseManager:
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
-        c = self.conn.cursor()
-        c.execute("SELECT * FROM required_channels WHERE is_active = 1")
-        rows = c.fetchall()
-        return [{'channel_id': r[1], 'channel_username': r[2], 'channel_title': r[3]} for r in rows]
