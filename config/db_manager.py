@@ -20,11 +20,11 @@ class DatabaseManager:
             database=self.config.mysql_database
         )
 
-            group_id INTEGER,
-            group_backup_id INTEGER
-        )""")
-        c.execute("""CREATE TABLE IF NOT EXISTS downloads (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+    def execute_query(self, query, params=None):
+        try:
+            with self.connection.cursor(dictionary=True) as cursor:
+                cursor.execute(query, params)
+                if query.strip().upper().startswith('SELECT'):
             user_id INTEGER,
             file_id TEXT,
             download_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
