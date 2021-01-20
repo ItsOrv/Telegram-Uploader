@@ -30,11 +30,7 @@ class DatabaseManager:
                 return None
         except Error as e:
             print(f"DB error: {e}")
-            file_id TEXT PRIMARY KEY,
-            file_name TEXT,
-            hash_file TEXT,
-            group_id INTEGER,
-            admin_id INTEGER,
+            raise
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )""")
         self.conn.commit()
