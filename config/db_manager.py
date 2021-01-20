@@ -39,13 +39,10 @@ class DatabaseManager:
     def get_user(self, user_id):
         result = self.execute_query("SELECT * FROM users WHERE user_id = %s", (user_id,))
         return result[0] if result else None
-        return {'user_id': row[0], 'has_access': bool(row[1])} if row else None
 
     def update_user_access(self, user_id, has_access):
-        c = self.conn.cursor()
-        c.execute("UPDATE users SET has_access = ? WHERE user_id = ?",
-                  (int(has_access), user_id))
-        self.conn.commit()
+        self.execute_query("UPDATE users SET has_access = %s WHERE user_id = %s",
+                          (has_access, user_id))
 
     def is_admin(self, user_id):
         c = self.conn.cursor()
