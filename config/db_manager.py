@@ -9,12 +9,12 @@ class DatabaseManager:
     def __init__(self, config):
         self.config = config
         self.connection = None
-        self._init_db()
+        self.connect()
 
-    def _init_db(self):
-        c = self.conn.cursor()
-        c.execute("""CREATE TABLE IF NOT EXISTS users (
-            user_id INTEGER PRIMARY KEY,
+    def connect(self):
+        self.connection = mysql.connector.connect(
+            host=self.config.mysql_host,
+            port=self.config.mysql_port,
             has_access INTEGER DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )""")
