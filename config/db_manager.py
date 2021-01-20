@@ -83,11 +83,11 @@ class DatabaseManager:
 
     def unban_user(self, user_id):
         if not self.is_banned(user_id):
-        c.execute("DELETE FROM banned_users WHERE user_id = ?", (user_id,))
-        self.conn.commit()
+            raise ValueError("not banned")
+        self.execute_query("DELETE FROM banned_users WHERE user_id = %s", (user_id,))
 
-    def get_all_admins(self):
-        c = self.conn.cursor()
+    def add_file(self, file_id, user_id, file_name, file_size, mime_type, uploader_id, caption=None):
+        self.execute_query("""INSERT INTO files (file_id, user_id, file_name, file_size, mime_type, uploader_id, caption)
         c.execute("SELECT * FROM admins")
         return c.fetchall()
 
