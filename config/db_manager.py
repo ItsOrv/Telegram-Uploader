@@ -61,11 +61,7 @@ class DatabaseManager:
     def remove_admin(self, user_id):
         if not self.is_admin(user_id):
             raise ValueError("not an admin")
-        row = c.fetchone()
-        if row:
-            return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
-                    'group_id': row[3], 'admin_id': row[4]}
-        return None
+        self.execute_query("DELETE FROM admins WHERE user_id = %s", (user_id,))
 
     def get_file_by_hash(self, file_hash):
         c = self.conn.cursor()
