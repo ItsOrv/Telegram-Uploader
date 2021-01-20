@@ -104,6 +104,11 @@ class DatabaseManager:
                           (user_id, file_id))
 
     def add_required_channel(self, channel_id, channel_username, channel_title, added_by):
+        self.execute_query("""INSERT INTO required_channels (channel_id, channel_username, channel_title, added_by)
+                              VALUES (%s, %s, %s, %s)""",
+                          (channel_id, channel_username, channel_title, added_by))
+
+    def get_required_channels(self):
 
     def get_system_stats(self):
         c = self.conn.cursor()
