@@ -88,12 +88,12 @@ class DatabaseManager:
 
     def add_file(self, file_id, user_id, file_name, file_size, mime_type, uploader_id, caption=None):
         self.execute_query("""INSERT INTO files (file_id, user_id, file_name, file_size, mime_type, uploader_id, caption)
-        c.execute("SELECT * FROM admins")
-        return c.fetchall()
+                              VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                          (file_id, user_id, file_name, file_size, mime_type, uploader_id, caption))
 
-    def get_all_users(self):
-        c = self.conn.cursor()
-        c.execute("SELECT * FROM users")
+    def get_file(self, file_id):
+        result = self.execute_query("SELECT * FROM files WHERE file_id = %s", (file_id,))
+        return result[0] if result else None
         return c.fetchall()
 
     def remove_admin(self, user_id):
