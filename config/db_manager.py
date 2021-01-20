@@ -31,13 +31,10 @@ class DatabaseManager:
         except Error as e:
             print(f"DB error: {e}")
             raise
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )""")
-        self.conn.commit()
 
     def add_user(self, user_id, has_access=False):
-        c = self.conn.cursor()
-        c.execute("INSERT OR IGNORE INTO users (user_id, has_access) VALUES (?, ?)",
+        self.execute_query("INSERT IGNORE INTO users (user_id, has_access) VALUES (%s, %s)",
+                          (user_id, has_access))
                   (user_id, int(has_access)))
         self.conn.commit()
 
