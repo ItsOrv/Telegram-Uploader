@@ -68,11 +68,6 @@ class DatabaseManager:
 
     def get_all_users(self):
         return self.execute_query("SELECT * FROM users") or []
-        c.execute("INSERT INTO downloads (user_id, file_id) VALUES (?, ?)", (user_id, file_id))
-        self.conn.commit()
-
-    def get_user_downloads(self, user_id):
-        c = self.conn.cursor()
         c.execute("SELECT f.* FROM files f JOIN downloads d ON f.file_id = d.file_id WHERE d.user_id = ?", (user_id,))
         return c.fetchall()
 
