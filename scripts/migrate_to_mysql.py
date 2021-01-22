@@ -11,5 +11,10 @@ def migrate(sqlite_path, mysql_config):
     sq = sqlite3.connect(sqlite_path)
     sq.row_factory = sqlite3.Row
 
+    my = mysql.connector.connect(**mysql_config)
+    cur = my.cursor()
+
+    rows = sq.execute("SELECT * FROM users").fetchall()
+
 if __name__ == '__main__':
     migrate()
