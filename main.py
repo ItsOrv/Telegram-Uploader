@@ -19,11 +19,11 @@ async def main():
     db = DatabaseManager(config)
 
     admin_handlers = AdminHandlers(bot, config, db)
-        int(os.getenv('API_ID')),
-        os.getenv('API_HASH')
-    )
-    await bot.start(bot_token=os.getenv('BOT_TOKEN'))
-    print("bot started")
+    super_admin_handlers = SuperAdminHandlers(bot, config, admin_handlers, db)
+    user_start = UserStart(bot, config, db)
+    start_handlers = StartHandlers(bot, config, db)
+
+    from telethon import events
     await bot.run_until_disconnected()
 
 asyncio.run(main())
