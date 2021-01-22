@@ -5,8 +5,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-def migrate():
-    print("migration not implemented yet")
+
+def migrate(sqlite_path, mysql_config):
+    print(f"Reading from {sqlite_path}")
+    sq = sqlite3.connect(sqlite_path)
+    sq.row_factory = sqlite3.Row
 
 if __name__ == '__main__':
     migrate()
