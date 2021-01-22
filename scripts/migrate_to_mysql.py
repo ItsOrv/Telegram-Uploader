@@ -1,9 +1,10 @@
-"""Migrate data from sqlite to mysql. WIP."""
+"""Migrate data from SQLite to MySQL."""
 import sqlite3
-import sys
+import mysql.connector
 import os
+import sys
 
-# TODO: finish this
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def migrate():
     print("migration not implemented yet")
 
