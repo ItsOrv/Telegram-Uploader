@@ -20,3 +20,8 @@ CREATE TABLE IF NOT EXISTS banned_users (
     user_id BIGINT NOT NULL UNIQUE,
     ban_reason TEXT,
     ban_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS required_channels (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    channel_id VARCHAR(255) NOT NULL UNIQUE,
