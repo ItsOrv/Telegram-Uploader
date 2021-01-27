@@ -25,3 +25,8 @@ CREATE TABLE IF NOT EXISTS banned_users (
 CREATE TABLE IF NOT EXISTS required_channels (
     id INT AUTO_INCREMENT PRIMARY KEY,
     channel_id VARCHAR(255) NOT NULL UNIQUE,
+    channel_username VARCHAR(255),
+    channel_title VARCHAR(255),
+    is_active BOOLEAN DEFAULT TRUE,
+    added_by BIGINT
+);
