@@ -9,3 +9,8 @@ if ! command -v python3 &>/dev/null; then
 fi
 
 python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+if [ ! -f .env ]; then
