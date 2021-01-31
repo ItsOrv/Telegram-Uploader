@@ -14,3 +14,8 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 if [ ! -f .env ]; then
+    cp .env.example .env
+    echo "Created .env from .env.example - fill in your credentials"
+fi
+
+echo "Done. Run: python main.py"
