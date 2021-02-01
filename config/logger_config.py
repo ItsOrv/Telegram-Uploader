@@ -19,3 +19,8 @@ class ColoredFormatter(logging.Formatter):
         return super().format(record)
 
 log_level = getattr(logging, os.getenv('LOG_LEVEL', 'INFO').upper(), logging.INFO)
+
+logger = logging.getLogger('telegram_uploader')
+logger.setLevel(log_level)
+
+if not logger.handlers:
