@@ -40,6 +40,11 @@ async def main():
         from telethon import events
         bot.add_event_handler(start_handlers.handle_start, events.NewMessage(pattern='/start'))
 
+        logger.info("Bot started successfully")
+        await bot.run_until_disconnected()
+    except Exception as e:
+        logger.error(f"Error in main: {e}")
+        raise
 
 if __name__ == '__main__':
     asyncio.run(main())
