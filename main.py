@@ -11,6 +11,12 @@ from config.db_manager import DatabaseManager
 from config.logger_config import logger
 import asyncio
 
+async def init_bot(bot, config):
+    try:
+        bot_info = await bot.get_me()
+        if not bot_info.username:
+            raise ValueError("unable to get bot username")
+        config.bot_username = bot_info.username
 async def main():
     config = Config()
     bot = TelegramClient('bot_session', config.api_id, config.api_hash)
