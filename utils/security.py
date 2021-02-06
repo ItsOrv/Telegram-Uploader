@@ -14,3 +14,8 @@ class SecurityManager:
         if user_id == self.config.super_admin_id:
             return UserRole.SUPER_ADMIN
         if db.is_admin(user_id):
+            return UserRole.ADMIN
+        return UserRole.USER
+
+    def check_banned(self, user_id, db):
+        return db.is_banned(user_id)
