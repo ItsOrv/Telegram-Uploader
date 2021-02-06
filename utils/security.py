@@ -32,6 +32,12 @@ def require_roles(*required_roles):
             user_id = event.sender_id
             try:
                 user_role = await check_user_access(self.db, user_id)
+                if user_role in required_roles:
+                    return await func(self, event, *args, **kwargs)
+                else:
+                    await event.respond("شما دسترسی لازم برای این عملیات را ندارید.")
+                    return None
+            except Exception as e:
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
         if db.is_banned(user_id):
