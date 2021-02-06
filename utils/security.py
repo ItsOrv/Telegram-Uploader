@@ -46,13 +46,16 @@ def require_roles(*required_roles):
 
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
+        logger.debug(f"Checking access level for user {user_id}")
         if db.is_banned(user_id):
+            logger.warning(f"User {user_id} is banned")
             return UserRole.USER
         if user_id == db.config.super_admin_id:
             return UserRole.SUPER_ADMIN
-        if db.get_admin(user_id):
+        admin = db.get_admin(user_id)
+        if admin:
             return UserRole.ADMIN
         return UserRole.USER
     except Exception as e:
-        logger.error(f"Error checking access for {user_id}: {e}", exc_info=True)
+        logger.error(f"Error checking user access level: {e}", exc_info=True)
         return UserRole.USER
