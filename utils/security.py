@@ -38,6 +38,12 @@ def require_roles(*required_roles):
                     await event.respond("شما دسترسی لازم برای این عملیات را ندارید.")
                     return None
             except Exception as e:
+                logger.error(f"Error checking user access: {e}", exc_info=True)
+                await event.respond("خطا در بررسی دسترسی")
+                return None
+        return wrapper
+    return decorator
+
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
         if db.is_banned(user_id):
