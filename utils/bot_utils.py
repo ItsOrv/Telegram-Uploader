@@ -65,3 +65,8 @@ class BotUtils:
             if self.db is None:
                 raise RuntimeError("Database not initialized")
             if not self.db.is_banned(user_id):
+                raise ValueError("not banned")
+            self.db.unban_user(user_id)
+        except Exception as e:
+            logger.error(f"Error unbanning user {user_id}: {e}", exc_info=True)
+            raise
