@@ -20,3 +20,8 @@ class BotUtils:
     def is_admin(self, user_id):
         try:
             return bool(self.db.get_admin(user_id))
+        except Exception as e:
+            logger.error(f"Error checking admin status for {user_id}: {e}", exc_info=True)
+            return False
+
+    def get_group_id(self, admin_id, group_type):
