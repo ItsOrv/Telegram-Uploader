@@ -50,3 +50,8 @@ class BotUtils:
             raise
 
     def save_banned_user(self, user_id):
+        try:
+            if self.db is None:
+                raise RuntimeError("Database not initialized")
+            if self.db.is_banned(user_id):
+                raise ValueError("already banned")
