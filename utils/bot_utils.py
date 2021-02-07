@@ -60,3 +60,8 @@ class BotUtils:
             logger.error(f"Error banning user {user_id}: {e}", exc_info=True)
             raise
 
+    def remove_banned_user(self, user_id):
+        try:
+            if self.db is None:
+                raise RuntimeError("Database not initialized")
+            if not self.db.is_banned(user_id):
