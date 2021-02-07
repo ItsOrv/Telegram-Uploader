@@ -142,6 +142,9 @@ class DatabaseManager:
             self.execute_query("""INSERT INTO user_activity_log (user_id, activity_type, details)
                                   VALUES (%s, %s, %s)""",
                               (user_id, activity_type, details))
+        except Exception:
+            pass
+
     def get_system_stats(self):
         result = self.execute_query("""SELECT
             (SELECT COUNT(*) FROM users) as total_users,
