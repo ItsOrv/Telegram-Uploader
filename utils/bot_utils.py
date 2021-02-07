@@ -70,3 +70,8 @@ class BotUtils:
         except Exception as e:
             logger.error(f"Error unbanning user {user_id}: {e}", exc_info=True)
             raise
+
+    def check_admin_groups(self, admin_id):
+        try:
+            if not self.db:
+                return False
