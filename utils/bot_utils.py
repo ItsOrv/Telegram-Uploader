@@ -45,3 +45,8 @@ class BotUtils:
                 self.db.update_admin_group(admin_id, group_id=group_id)
             else:
                 self.db.update_admin_group(admin_id, backup_group_id=group_id)
+        except Exception as e:
+            logger.error(f"Error saving group for {admin_id}: {e}", exc_info=True)
+            raise
+
+    def save_banned_user(self, user_id):
