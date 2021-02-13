@@ -189,6 +189,11 @@ class DatabaseManager:
                f'--user={self.config.mysql_user}', f'--password={self.config.mysql_password}',
                self.config.mysql_database]
         with open(backup_path, 'r') as f:
+            proc = subprocess.Popen(cmd, stdin=f, stderr=subprocess.PIPE, universal_newlines=True)
+            _, err = proc.communicate()
+            if proc.returncode != 0:
+                raise Exception(f"mysql import failed: {err}")
+
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
