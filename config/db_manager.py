@@ -184,6 +184,11 @@ class DatabaseManager:
     def import_database(self, backup_path):
         import subprocess
         if not os.path.exists(backup_path):
+            raise FileNotFoundError(f"Backup not found: {backup_path}")
+        cmd = ['mysql', f'--host={self.config.mysql_host}', f'--port={self.config.mysql_port}',
+               f'--user={self.config.mysql_user}', f'--password={self.config.mysql_password}',
+               self.config.mysql_database]
+        with open(backup_path, 'r') as f:
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
