@@ -11,3 +11,8 @@ if [ "$confirm" != "y" ]; then
 fi
 
 mysql -h "${MYSQL_HOST:-localhost}" -u "${MYSQL_USER}" -p"${MYSQL_PASSWORD}" << SQL
+DROP DATABASE IF EXISTS ${MYSQL_DATABASE};
+CREATE DATABASE ${MYSQL_DATABASE};
+SQL
+
+echo "Database reset. Run setup to reinitialize."
