@@ -41,6 +41,11 @@ OR Manual Setup:
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup database
+mysql -u root -p < setup_db.sql
 
 ## Environment Variables
 - `API_ID` - Telegram API ID
