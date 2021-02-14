@@ -1,8 +1,12 @@
 # Telegram File Uploader Bot
 
-A Telegram bot for managing file uploads in groups.
+A powerful Telegram bot for managing file uploads in groups with advanced admin controls and file management features.
 
-## Requirements
+## Features
+- File upload management with size and type restrictions
+- Multi-level user management (Super Admin, Admin, Users)
+- Group-based file sharing
+- Automatic file validation and filtering
 - Python 3.8+
 - Telegram Bot Token
 - Telegram API credentials
