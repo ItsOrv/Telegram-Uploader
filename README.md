@@ -7,8 +7,12 @@ A powerful Telegram bot for managing file uploads in groups with advanced admin 
 - Multi-level user management (Super Admin, Admin, Users)
 - Group-based file sharing
 - Automatic file validation and filtering
+- Rate limiting and quota management
+- Detailed logging and monitoring
+
+## Prerequisites
 - Python 3.8+
-- Telegram Bot Token
+- MySQL Server
 - Telegram API credentials
 
 ## Setup
