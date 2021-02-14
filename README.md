@@ -69,3 +69,8 @@ Configure these in `.env`:
    - `/unban` - Unban a user
    - `/stats` - View statistics
 3. Upload files by sending them to the bot
+4. Use inline buttons for file management
+
+## Maintenance
+- Logs are stored in `logs/bot.log`
+- Database backups recommended daily
