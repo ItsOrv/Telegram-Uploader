@@ -13,12 +13,13 @@ A powerful Telegram bot for managing file uploads in groups with advanced admin 
 ## Prerequisites
 - Python 3.8+
 - MySQL Server
-- Telegram API credentials
+- Telegram Bot Token (from @BotFather)
+- Telegram API credentials (api_id and api_hash)
 
-## Setup
+## Setup Instructions
 
-1. Clone the repo
-2. Install dependencies: `pip install -r requirements.txt`
+1. Clone the repository:
+```bash
 3. Copy `.env.example` to `.env` and fill in your credentials
 4. Run: `python main.py`
 
