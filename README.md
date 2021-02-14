@@ -53,6 +53,8 @@ python main.py
 
 ## Environment Variables
 Configure these in `.env`:
-- `API_HASH` - Telegram API Hash
-- `BOT_TOKEN` - Bot Token from BotFather
-- `SUPER_ADMIN_ID` - Your Telegram user ID
+- `API_ID`: Telegram API ID
+- `API_HASH`: Telegram API Hash
+- `BOT_TOKEN`: Telegram Bot Token
+- `SUPER_ADMIN_ID`: Your Telegram User ID
+- `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`
