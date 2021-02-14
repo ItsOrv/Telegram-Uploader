@@ -25,6 +25,11 @@ cd Telegram-Uploader
 ```
 
 2. Copy example environment file and configure:
+```bash
+cp .env.example .env
+```
+Edit `.env` with your credentials and settings.
+
 
 ## Environment Variables
 - `API_ID` - Telegram API ID
