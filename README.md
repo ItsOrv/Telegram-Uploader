@@ -58,3 +58,9 @@ Configure these in `.env`:
 - `BOT_TOKEN`: Telegram Bot Token
 - `SUPER_ADMIN_ID`: Your Telegram User ID
 - `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`
+- `ALLOWED_FILE_TYPES`: Comma-separated list of allowed file extensions
+- `MAX_FILE_SIZE`: Maximum file size in bytes
+
+## Usage
+1. Start the bot: `/start`
+2. Admin commands:
