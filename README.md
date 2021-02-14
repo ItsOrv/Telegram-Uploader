@@ -64,3 +64,8 @@ Configure these in `.env`:
 ## Usage
 1. Start the bot: `/start`
 2. Admin commands:
+   - `/users` - List all users
+   - `/ban` - Ban a user
+   - `/unban` - Unban a user
+   - `/stats` - View statistics
+3. Upload files by sending them to the bot
