@@ -44,3 +44,8 @@ class HandlerRegistrar:
             b"manage_admins", b"add_admin", b"remove_admin",
             b"manage_users", b"ban_user", b"unban_user", b"view_user_stats",
             b"manage_groups", b"add_group", b"remove_group", b"view_group_stats",
+            b"upload_file_super_admin", b"delete_file_super_admin",
+            b"add_mandatory_channel", b"remove_mandatory_channel",
+            b"get_database_file", b"send_announcement_super_admin",
+            b"cancel_add_admin", b"cancel_remove_admin", b"cancel_ban_user",
+            b"cancel_unban_user", b"cancel_add_group", b"cancel_remove_group"
