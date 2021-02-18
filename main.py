@@ -21,19 +21,22 @@ async def init_bot(bot, config):
             raise ValueError("unable to get bot username")
 
         config.bot_username = bot_info.username
-        logger.info(f"Bot initialized: @{config.bot_username}")
+        logger.info(f"Bot initialized with username: @{config.bot_username}")
     except Exception as e:
-        logger.error(f"Error initializing bot: {e}", exc_info=True)
+        logger.error(f"Error initializing bot: {str(e)}", exc_info=True)
         raise
 
 async def main():
     try:
         config = Config()
+
         bot = TelegramClient('bot_session', config.api_id, config.api_hash)
         await bot.start(bot_token=config.bot_token)
 
+        # Initialize database - single instance
         db = DatabaseManager(config)
 
+        # Pass db to Save initialization
         await init_bot(bot, config)
 
         admin_handlers = AdminHandlers(bot, config, db)
