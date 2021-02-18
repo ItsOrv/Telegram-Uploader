@@ -39,3 +39,8 @@ class HandlerRegistrar:
 
     def _register_super_admin_handlers(self):
         logger.debug("Registering super admin handlers")
+        cmds = [
+            b"back_to_super_admin_panel", b"back_to_admin_panel",
+            b"manage_admins", b"add_admin", b"remove_admin",
+            b"manage_users", b"ban_user", b"unban_user", b"view_user_stats",
+            b"manage_groups", b"add_group", b"remove_group", b"view_group_stats",
