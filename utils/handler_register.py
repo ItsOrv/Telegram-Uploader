@@ -59,3 +59,8 @@ class HandlerRegistrar:
             self.bot.add_event_handler(
                 self.super_admin_handlers.handle_super_admin_commands,
                 events.CallbackQuery(pattern=pattern)
+            )
+
+    def _register_user_handlers(self):
+        self.bot.add_event_handler(self.user_start.handle_user_commands, events.CallbackQuery(data=b"request_upload_file"))
+        self.bot.add_event_handler(self.user_start.handle_user_commands, events.CallbackQuery(data=b"support"))
