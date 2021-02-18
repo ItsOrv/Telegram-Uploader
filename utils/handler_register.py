@@ -34,3 +34,8 @@ class HandlerRegistrar:
 
     def _register_admin_handlers(self):
         self.bot.add_event_handler(self.admin_handlers.handle_admin_commands, events.CallbackQuery(data=b"upload_file_admin"))
+        self.bot.add_event_handler(self.admin_handlers.handle_admin_commands, events.CallbackQuery(data=b"delete_file_admin"))
+        self.bot.add_event_handler(self.admin_handlers.cancel, events.CallbackQuery(data=b"cancel"))
+
+    def _register_super_admin_handlers(self):
+        logger.debug("Registering super admin handlers")
