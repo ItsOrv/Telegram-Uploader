@@ -54,3 +54,8 @@ class HandlerRegistrar:
             self.bot.add_event_handler(
                 self.super_admin_handlers.handle_super_admin_commands,
                 events.CallbackQuery(data=cmd)
+            )
+        for pattern in [b"approve_upload:", b"reject_upload:"]:
+            self.bot.add_event_handler(
+                self.super_admin_handlers.handle_super_admin_commands,
+                events.CallbackQuery(pattern=pattern)
