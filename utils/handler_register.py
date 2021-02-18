@@ -15,3 +15,8 @@ class HandlerRegistrar:
             self._register_command_handlers()
             self._register_admin_handlers()
             self._register_super_admin_handlers()
+            self._register_user_handlers()
+            logger.info("All handlers registered successfully")
+        except Exception as e:
+            logger.error(f"Error registering handlers: {e}", exc_info=True)
+            raise
