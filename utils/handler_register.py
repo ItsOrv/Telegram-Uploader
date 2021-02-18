@@ -24,3 +24,8 @@ class HandlerRegistrar:
     def _register_command_handlers(self):
         self.bot.add_event_handler(self.start_handlers.handle_start, events.NewMessage(pattern='/start'))
         self.bot.add_event_handler(self.start_handlers.handle_set_main, events.NewMessage(pattern='/set_main'))
+        self.bot.add_event_handler(self.start_handlers.handle_set_backup, events.NewMessage(pattern='/set_backup'))
+        self.bot.add_event_handler(
+            self.start_handlers.check_subscription_callback,
+            events.CallbackQuery(pattern=lambda x: x and (
+                x == b"check_subscription" or x.startswith(b"check_subscription:")
