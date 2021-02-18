@@ -4,18 +4,22 @@ from handlers.admin_handlers import AdminHandlers
 from handlers.super_admin_handlers import SuperAdminHandlers
 from handlers.user_handlers import UserStart
 from handlers.start_handlers import StartHandlers
+from utils.handler_register import HandlerRegistrar
 from utils.keyboards import Keyboards
 from utils.save import Save
 from utils.send import Send
-from config.db_manager import DatabaseManager
+from utils.bot_utils import BotUtils
+from config.db_manager import DatabaseManager  # Add this import
 from config.logger_config import logger
 import asyncio
 
 async def init_bot(bot, config):
+    """Initialize bot and get its information."""
     try:
         bot_info = await bot.get_me()
         if not bot_info.username:
             raise ValueError("unable to get bot username")
+
         config.bot_username = bot_info.username
         logger.info(f"Bot initialized: @{config.bot_username}")
     except Exception as e:
