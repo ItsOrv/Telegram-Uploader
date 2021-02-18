@@ -37,14 +37,18 @@ async def main():
         db = DatabaseManager(config)
 
         # Pass db to Save initialization
+        save = Save(bot, config, db)
+
+        # Initialize bot info
         await init_bot(bot, config)
 
+        # Initialize handlers with shared database instance
         admin_handlers = AdminHandlers(bot, config, db)
         super_admin_handlers = SuperAdminHandlers(bot, config, admin_handlers, db)
         user_start = UserStart(bot, config, db)
         start_handlers = StartHandlers(bot, config, db)
 
-        from telethon import events
+        # Initialize utilities
         bot.add_event_handler(start_handlers.handle_start, events.NewMessage(pattern='/start'))
 
         logger.info("Bot started successfully")
