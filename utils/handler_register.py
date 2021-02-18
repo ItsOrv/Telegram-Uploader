@@ -49,3 +49,8 @@ class HandlerRegistrar:
             b"get_database_file", b"send_announcement_super_admin",
             b"cancel_add_admin", b"cancel_remove_admin", b"cancel_ban_user",
             b"cancel_unban_user", b"cancel_add_group", b"cancel_remove_group"
+        ]
+        for cmd in cmds:
+            self.bot.add_event_handler(
+                self.super_admin_handlers.handle_super_admin_commands,
+                events.CallbackQuery(data=cmd)
