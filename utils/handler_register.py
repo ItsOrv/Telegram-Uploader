@@ -10,3 +10,8 @@ class HandlerRegistrar:
         self.start_handlers = start_handlers
 
     def register_handlers(self):
+        logger.info("Started registering event handlers")
+        try:
+            self._register_command_handlers()
+            self._register_admin_handlers()
+            self._register_super_admin_handlers()
