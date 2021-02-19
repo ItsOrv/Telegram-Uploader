@@ -109,11 +109,15 @@ class UserStart:
                 await self.bot.send_message(user_id, self.constants.ERROR_MESSAGE)
         else:
             logger.warning(f"File {file_hash} not found for user {user_id}")
+            await self.bot.send_message(user_id, self.constants.file.NOT_FOUND)
+
+    @require_roles(UserRole.USER, UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
+        logger.info(f"User command received: {command} from user {user_id}")
 
-        if command == "request_upload_file":
+        try:
             await self.request_upload_file_user(event)
         elif command == "support":
             await self.support_user(event)
