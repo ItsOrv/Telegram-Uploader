@@ -5,11 +5,14 @@ from config.constants import Constants
 from utils.send import Send
 from utils.save import Save
 from utils.keyboards import Keyboards
+from config.db_manager import DatabaseManager
+import asyncio
+from utils.security import require_roles, UserRole
 from config.logger_config import logger
-from utils.keyboards import Keyboards
 
 class UserStart:
     def __init__(self, bot, config, db):
+        logger.info("Initializing UserStart")
         self.bot = bot
         self.config = config
         self.db = db
