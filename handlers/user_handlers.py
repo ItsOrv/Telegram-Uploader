@@ -118,11 +118,11 @@ class UserStart:
         logger.info(f"User command received: {command} from user {user_id}")
 
         try:
-            await self.request_upload_file_user(event)
-        elif command == "support":
-            await self.support_user(event)
-        elif command.startswith("check_membership:"):
-            file_hash = command.split(":")[1]
+            if command == "request_upload_file":
+                await self.request_upload_file_user(event)
+            elif command == "support":
+                await self.support_user(event)
+            elif command.startswith("check_membership:"):
             await self.check_membership_and_send_file(event, file_hash)
         elif command == "cancel":
             await self.cancel(event)
