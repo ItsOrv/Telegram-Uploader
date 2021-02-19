@@ -52,9 +52,12 @@ class UserStart:
     async def check_user_membership(self, user_id):
         logger.debug(f"Checking channel memberships for user {user_id}")
         channels = self.db.get_required_channels()
-        for ch in channels:
-            if not await self.is_user_member(user_id, ch['channel_id']):
+
+        for channel in channels:
+            if not await self.is_user_member(user_id, channel['channel_id']):
+                logger.info(f"User {user_id} is not a member of channel {channel['channel_id']}")
                 return False
+
         return True
 
     async def is_user_member(self, user_id, channel_id):
