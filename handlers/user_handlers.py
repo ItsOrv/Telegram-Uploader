@@ -231,3 +231,8 @@ class UserStart:
                 )
             else:
                 logger.debug("Returning to user panel")
+                await event.edit(
+                    self.constants.CANCEL_COMMAND,
+                    buttons=self.keyboards.get_user_buttons()
+                )
+
