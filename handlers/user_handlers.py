@@ -94,6 +94,11 @@ class UserStart:
                 sent_message = await self.bot.send_message(user_id, message)
 
                 # Log download
+                self.db.add_file_download(user_id, file_info['file_id'])
+                self.db.log_user_activity(user_id, 'download', f"Downloaded file: {file_hash}")
+                logger.info(f"File {file_hash} forwarded successfully to user {user_id}")
+
+                # Handle auto-delete
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
