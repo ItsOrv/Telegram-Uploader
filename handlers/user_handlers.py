@@ -175,8 +175,13 @@ class UserStart:
             logger.debug(f"Upload request notification sent for user {user_id}")
 
         except Exception as e:
+            logger.error(f"Error processing upload request for user {user_id}: {e}", exc_info=True)
+            await event.respond(self.constants.ERROR_MESSAGE)
 
     async def support_user(self, event):
+        user_id = event.sender_id
+        logger.info(f"Support request from user {user_id}")
+
         await event.respond(
             "پیام خود را بفرستید:",
             buttons=[Button.inline("انصراف", b"cancel")]
