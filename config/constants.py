@@ -10,6 +10,11 @@ class AdminConstants:
     }
 
 class SuperAdminConstants:
+    WELCOME = "پنل سوپر ادمین"
+
+class UserConstants:
+    ERROR = "خطایی رخ داد. لطفا دوباره تلاش کنید."
+
 class Constants:
     WELCOME_MESSAGE = "سلام! به ربات خوش آمدید."
     ADMIN_PANEL_MESSAGE = "پنل مدیریت"
@@ -18,6 +23,7 @@ class Constants:
     CANCEL_COMMAND = "لغو شد."
     SUPPORT_PROMPT = "پیام خود را بفرستید:"
     SUPPORT_MESSAGE_SENT = "پیام شما ارسال شد."
+    SET_GROUP_HELP = "ابتدا گروه اصلی و بکاپ را ست کنید."
 
     def __init__(self, config=None):
         self.config = config
