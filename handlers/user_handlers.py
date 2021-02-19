@@ -25,12 +25,10 @@ class UserStart:
     @require_roles(UserRole.USER, UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def handle_start_user(self, event):
         user_id = event.sender_id
-        user = self.db.get_user(user_id)
-        if not user:
-            self.db.add_user(user_id)
+        logger.info(f"Start command received from user {user_id}")
 
-        await event.respond(
-            "سلام! به ربات خوش آمدید.",
+        start_param = event.message.message.split(' ')[1] if len(event.message.message.split(' ')) > 1 else None
+
             buttons=self.keyboards.get_user_buttons()
         )
 
