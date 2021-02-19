@@ -136,10 +136,13 @@ class UserStart:
 
     async def check_membership_and_send_file(self, event, file_hash):
         user_id = event.sender_id
-        if await self.check_user_membership(user_id):
+        logger.info(f"Checking membership for user {user_id} to send file {file_hash}")
+
+        if await self._check_channel_subscription(event):  # اینجا تغییر کرد
+            logger.info(f"Membership verified for user {user_id}, proceeding with file forward")
             await self.forward_message(file_hash, user_id)
         else:
-            await event.respond("هنوز عضو کانال نشدی")
+            logger.warning(f"User {user_id} needs to join required channels")
 
     async def forward_message(self, file_hash, user_id):
         import asyncio
