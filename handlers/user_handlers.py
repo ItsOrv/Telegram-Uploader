@@ -209,9 +209,11 @@ class UserStart:
             logger.error(f"Error handling support message from user {user_id}: {e}", exc_info=True)
             await event.respond(self.constants.ERROR_MESSAGE)
         finally:
+            self.bot.remove_event_handler(self._handle_support_message)
+            logger.debug(f"Support handler removed for user {user_id}")
 
     async def cancel(self, event):
-        await event.edit(
-            "لغو شد.",
-            buttons=self.keyboards.get_user_buttons()
+        user_id = event.sender_id
+        logger.info(f"Cancel command from user {user_id}")
+
         )
