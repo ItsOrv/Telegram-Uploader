@@ -199,6 +199,11 @@ class UserStart:
 
         try:
             await self.bot.send_message(
+                self.config.super_admin_id,
+                f"پیام پشتیبانی از کاربر {user_id}:\n\n{message.message}"
+            )
+            await event.respond(self.constants.SUPPORT_MESSAGE_SENT)
+            logger.debug(f"Support message forwarded for user {user_id}")
 
     async def cancel(self, event):
         await event.edit(
