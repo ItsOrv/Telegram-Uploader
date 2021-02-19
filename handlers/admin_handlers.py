@@ -34,6 +34,11 @@ class AdminHandlers:
 
     @require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def set_main_group(self, event):
+        group_id = event.chat_id
+        admin_id = event.sender_id
+        logger.info(f"Setting main group {group_id} for admin {admin_id}")
+        self.bot_utils.save_group(admin_id, group_id, "main")
+        await event.respond(Constants.SET_MAIN_GROUP_SUCCESS)
     async def handle_admin_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
