@@ -86,6 +86,11 @@ class AdminHandlers:
             if file_event.file:
                 try:
                     file_info = await self.save.save_file_to_group(file_event, admin_id)
+                    link = f"https://t.me/{self.config.bot_username}?start={file_info['hash_file']}"
+                    await file_event.respond(f"فایل ذخیره شد.\nلینک: {link}")
+                except Exception as e:
+                    logger.error(f"Error saving file: {e}", exc_info=True)
+                    await file_event.respond(self.constants.ERROR_MESSAGE)
     async def delete_file_admin(self, event):
         await event.edit("هش فایل را ارسال کنید:")
 
