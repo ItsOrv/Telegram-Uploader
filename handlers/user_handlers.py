@@ -160,6 +160,11 @@ class UserStart:
                     Button.inline("تایید", f"approve_upload:{user_id}"),
                     Button.inline("رد", f"reject_upload:{user_id}")
                 ]
+            ]
+
+            await self.bot.send_message(
+                self.config.super_admin_id,
+                self.constants.admin.UPLOAD_REQUEST['NEW'].format(
 
     async def support_user(self, event):
         await event.respond(
