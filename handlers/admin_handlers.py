@@ -17,7 +17,12 @@ class AdminHandlers:
         self.config = config
         self.db = db
         self.keyboards = Keyboards(config)
+        self.bot_utils = BotUtils(bot)
+        self.save = Save(bot, config, db)  # Add db parameter here
+        self.constants = Constants(config)
+        logger.debug("AdminHandlers initialized successfully")
 
+    @require_roles(UserRole.ADMIN)
     async def handle_start_admin(self, event):
         user_id = event.sender_id
         logger.info(f"Admin panel accessed by {user_id}")
