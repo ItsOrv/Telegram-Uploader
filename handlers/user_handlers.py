@@ -226,3 +226,8 @@ class UserStart:
             elif self.is_admin(user_id):
                 logger.debug("Returning to admin panel")
                 await event.edit(
+                    self.constants.CANCEL_COMMAND,
+                    buttons=self.keyboards.get_admin_panel_buttons()
+                )
+            else:
+                logger.debug("Returning to user panel")
