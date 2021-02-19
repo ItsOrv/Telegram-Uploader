@@ -25,12 +25,15 @@ class AdminHandlers:
     @require_roles(UserRole.ADMIN)
     async def handle_start_admin(self, event):
         user_id = event.sender_id
-        logger.info(f"Admin panel accessed by {user_id}")
+        logger.info(f"Admin panel accessed by user {user_id}")
         await event.respond(
-            "پنل مدیریت",
+            self.constants.ADMIN_PANEL_MESSAGE,
             buttons=self.keyboards.get_admin_panel_buttons()
         )
+        logger.debug(f"Admin panel displayed for user {user_id}")
 
+    @require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+    async def set_main_group(self, event):
     async def handle_admin_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
