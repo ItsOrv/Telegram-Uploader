@@ -77,10 +77,15 @@ class AdminHandlers:
 
         if not admin_info or not admin_info.get('group_id') or not admin_info.get('group_backup_id'):
             logger.warning(f"Admin {admin_id} attempted upload without configured groups")
+            await event.edit(self.constants.SET_GROUP_HELP)
             return
 
         await event.edit("فایل را ارسال کنید:")
 
+        async def handle_file(file_event):
+            if file_event.file:
+                try:
+                    file_info = await self.save.save_file_to_group(file_event, admin_id)
     async def delete_file_admin(self, event):
         await event.edit("هش فایل را ارسال کنید:")
 
