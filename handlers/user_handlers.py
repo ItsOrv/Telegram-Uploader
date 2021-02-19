@@ -236,3 +236,8 @@ class UserStart:
                     buttons=self.keyboards.get_user_buttons()
                 )
 
+            # Remove handlers
+            self.bot.remove_event_handler(
+                self._handle_support_message,
+                events.NewMessage(chats=event.chat_id, incoming=True)
+            )
