@@ -71,12 +71,12 @@ class AdminHandlers:
     async def upload_file_admin(self, event):
         admin_id = event.sender_id
         logger.info(f"File upload initiated by admin {admin_id}")
-            await event.edit("شما دسترسی ندارید.")
-            return
 
+        # Check if admin has groups set up
         admin_info = self.db.get_admin(admin_id)
+
         if not admin_info or not admin_info.get('group_id') or not admin_info.get('group_backup_id'):
-            await event.edit("ابتدا گروه اصلی و بکاپ را ست کنید.")
+            logger.warning(f"Admin {admin_id} attempted upload without configured groups")
             return
 
         await event.edit("فایل را ارسال کنید:")
