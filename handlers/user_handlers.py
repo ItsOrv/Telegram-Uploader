@@ -16,8 +16,13 @@ class UserStart:
         self.bot = bot
         self.config = config
         self.db = db
+        self.save = Save(bot, config, db)  # Add db parameter here
+        self.send = Send(bot, config)
         self.keyboards = Keyboards(config)
+        self.constants = Constants(config)
+        logger.debug("UserStart initialized successfully")
 
+    @require_roles(UserRole.USER, UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def handle_start_user(self, event):
         user_id = event.sender_id
         user = self.db.get_user(user_id)
