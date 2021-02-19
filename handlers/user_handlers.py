@@ -147,11 +147,6 @@ class UserStart:
                 self.constants.MANDATORY_JOIN_MESSAGE,
                 buttons=await self.get_required_channels_buttons(file_hash)
             )
-            message = await self.bot.get_messages(file_info['group_id'], ids=int(file_info['file_id']))
-            sent = await self.bot.send_message(user_id, message)
-            self.db.add_file_download(user_id, file_info['file_id'])
-            await asyncio.sleep(self.config.delete_delay)
-            await self.bot.delete_messages(user_id, sent)
         else:
             await self.bot.send_message(user_id, "فایل پیدا نشد")
 
