@@ -128,6 +128,11 @@ class UserStart:
             elif command == "cancel":
                 await self.cancel(event)
 
+            logger.debug(f"Command {command} handled successfully for user {user_id}")
+
+        except Exception as e:
+            logger.error(f"Error handling command {command} for user {user_id}: {e}", exc_info=True)
+            await event.respond(self.constants.ERROR_MESSAGE)
 
     async def check_membership_and_send_file(self, event, file_hash):
         user_id = event.sender_id
