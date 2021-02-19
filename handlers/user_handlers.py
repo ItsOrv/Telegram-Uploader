@@ -123,9 +123,11 @@ class UserStart:
             elif command == "support":
                 await self.support_user(event)
             elif command.startswith("check_membership:"):
-            await self.check_membership_and_send_file(event, file_hash)
-        elif command == "cancel":
-            await self.cancel(event)
+                file_hash = command.split(":")[1]
+                await self.check_membership_and_send_file(event, file_hash)
+            elif command == "cancel":
+                await self.cancel(event)
+
 
     async def check_membership_and_send_file(self, event, file_hash):
         user_id = event.sender_id
