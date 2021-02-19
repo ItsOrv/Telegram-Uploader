@@ -89,6 +89,11 @@ class UserStart:
         file_info = self.send.get_file_info(file_hash)
         if file_info:
             try:
+                message_id = file_info['file_id']
+                message = await self.bot.get_messages(file_info['group_id'], ids=message_id)
+                sent_message = await self.bot.send_message(user_id, message)
+
+                # Log download
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
