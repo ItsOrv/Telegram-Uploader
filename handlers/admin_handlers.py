@@ -106,8 +106,3 @@ class AdminHandlers:
 
     async def add_required_channel(self, event):
         await event.edit("یوزرنیم کانال را ارسال کنید:")
-        self.db.update_admin_group(admin_id, backup_group_id=group_id)
-        await event.respond("گروه بکاپ ست شد.")
-
-    async def cancel(self, event):
-        await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
