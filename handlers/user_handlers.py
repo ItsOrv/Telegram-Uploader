@@ -155,10 +155,11 @@ class UserStart:
         logger.info(f"Upload request from user {user_id} ({username})")
 
         try:
-            self.config.super_admin_id,
-            f"درخواست آپلود از کاربر {user_id} (@{username})"
-        )
-        await event.respond("درخواست ارسال شد.")
+            buttons = [
+                [
+                    Button.inline("تایید", f"approve_upload:{user_id}"),
+                    Button.inline("رد", f"reject_upload:{user_id}")
+                ]
 
     async def support_user(self, event):
         await event.respond(
