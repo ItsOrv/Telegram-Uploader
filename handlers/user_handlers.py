@@ -84,6 +84,11 @@ class UserStart:
         return buttons
 
     async def forward_message(self, file_hash, user_id):
+        logger.info(f"Forwarding file {file_hash} to user {user_id}")
+
+        file_info = self.send.get_file_info(file_hash)
+        if file_info:
+            try:
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
