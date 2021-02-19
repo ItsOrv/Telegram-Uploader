@@ -106,11 +106,6 @@ class AdminHandlers:
 
     async def add_required_channel(self, event):
         await event.edit("یوزرنیم کانال را ارسال کنید:")
-        await event.respond("گروه اصلی ست شد.")
-
-    async def set_backup_group(self, event):
-        group_id = event.chat_id
-        admin_id = event.sender_id
         self.db.update_admin_group(admin_id, backup_group_id=group_id)
         await event.respond("گروه بکاپ ست شد.")
 
