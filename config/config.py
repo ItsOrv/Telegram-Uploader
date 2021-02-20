@@ -35,6 +35,11 @@ class Config:
     def validate_config(self) -> None:
         """Validate that all required configuration values are present."""
         required_vars = [
+            'API_ID',
+            'API_HASH',
+            'BOT_TOKEN',
+            'SUPER_ADMIN_ID'
+        ]
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
