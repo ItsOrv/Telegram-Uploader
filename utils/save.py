@@ -46,7 +46,12 @@ class Save:
                 'file_size': file.size,
                 'mime_type': file.mime_type,
                 'uploader_id': user_id,
+                'download_link': f"https://t.me/{self.config.bot_username}?start={sent_message.id}"
             }
+
+            raw = f"{file_info['file_id']}{group_id}{user_id}"
+            hash_file = hashlib.md5(raw.encode()).hexdigest()
+            file_info['hash_file'] = hash_file
         except Exception as e:
             logger.error(f"save_file_to_group error: {e}", exc_info=True)
             raise
