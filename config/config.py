@@ -15,6 +15,11 @@ class Config:
         load_dotenv()
         logger.debug("Environment variables loaded from .env file")
         self._api_id = None
+        self._api_hash = None
+        self._bot_token = None
+        self._super_admin_id = None
+        self._delete_delay = None
+        self._db_config = {}
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
