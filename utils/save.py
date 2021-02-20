@@ -52,6 +52,11 @@ class Save:
             raw = f"{file_info['file_id']}{group_id}{user_id}"
             hash_file = hashlib.md5(raw.encode()).hexdigest()
             file_info['hash_file'] = hash_file
+
+            self.db.add_file(
+                file_id=file_info['file_id'],
+                user_id=user_id,
+                file_name=file_info['file_name'],
         except Exception as e:
             logger.error(f"save_file_to_group error: {e}", exc_info=True)
             raise
