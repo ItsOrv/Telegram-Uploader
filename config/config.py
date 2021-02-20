@@ -113,19 +113,20 @@ class Config:
         return self._db_config['port']
 
     @property
-    def mysql_user(self):
+    def mysql_user(self) -> str:
         return self._db_config['user']
 
     @property
-    def mysql_password(self):
+    def mysql_password(self) -> str:
         return self._db_config['password']
 
     @property
-    def mysql_database(self):
+    def mysql_database(self) -> str:
         return self._db_config['database']
 
     @property
-    def session_file(self):
+    def data_file(self) -> str:
+        """Remove this property as it's no longer needed"""
         return self._session_file
 
     @property
