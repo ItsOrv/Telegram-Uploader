@@ -59,6 +59,8 @@ class Config:
             'username': os.getenv('PROXY_USERNAME', None),
             'password': os.getenv('PROXY_PASSWORD', None)
         }
+
+        # Database configuration
         self._db_config = {
             'host': os.getenv('MYSQL_HOST', 'localhost'),
             'port': int(os.getenv('MYSQL_PORT', 3306)),
@@ -66,9 +68,11 @@ class Config:
             'password': os.getenv('MYSQL_PASSWORD'),
             'database': os.getenv('MYSQL_DATABASE', 'telegram_uploader')
         }
+
+        # File configuration
         self._session_file = os.getenv('SESSION_FILE', 'bot_session')
         self._log_file = os.getenv('LOG_FILE', 'logs/bot.log')
-        self._max_file_size = int(os.getenv('MAX_FILE_SIZE', 52428800))
+        self._max_file_size = int(os.getenv('MAX_FILE_SIZE', 52428800))  # 50MB default
         self._allowed_file_types = os.getenv('ALLOWED_FILE_TYPES', '').split(',')
         self._required_channels = os.getenv('REQUIRED_CHANNELS', '').split(',')
         self._log_level = os.getenv('LOG_LEVEL', 'INFO')
