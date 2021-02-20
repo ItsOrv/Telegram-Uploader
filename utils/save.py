@@ -57,6 +57,11 @@ class Save:
                 file_id=file_info['file_id'],
                 user_id=user_id,
                 file_name=file_info['file_name'],
+                file_size=file_info['file_size'],
+                mime_type=file_info['mime_type'],
+                uploader_id=user_id
+            )
+
         except Exception as e:
             logger.error(f"save_file_to_group error: {e}", exc_info=True)
             raise
