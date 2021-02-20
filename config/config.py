@@ -54,6 +54,11 @@ class Config:
         # Proxy settings for Telegram
         self._proxy = {
             'proxy_type': 'socks5',  # or 'http' depending on your proxy
+            'addr': '127.0.0.1',     # your proxy address
+            'port': 1080,            # your proxy port
+            'username': os.getenv('PROXY_USERNAME', None),
+            'password': os.getenv('PROXY_PASSWORD', None)
+        }
         self._db_config = {
             'host': os.getenv('MYSQL_HOST', 'localhost'),
             'port': int(os.getenv('MYSQL_PORT', 3306)),
