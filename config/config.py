@@ -146,7 +146,11 @@ class Config:
         return self._max_file_size
 
     @property
-    def allowed_file_types(self):
+    def max_send_count_per_user(self) -> int:
+        return self._max_send_count_per_user
+
+    @property
+    def max_send_count_per_group(self) -> int:
         return self._allowed_file_types
 
     @property
