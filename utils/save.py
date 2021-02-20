@@ -62,8 +62,11 @@ class Save:
                 uploader_id=user_id
             )
 
+            logger.info(f"File saved successfully: {hash_file}")
+            return file_info
+
         except Exception as e:
-            logger.error(f"save_file_to_group error: {e}", exc_info=True)
+            logger.error(f"Error saving file: {e}", exc_info=True)
             raise
 
     def get_file_info(self, file_hash):
