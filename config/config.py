@@ -45,11 +45,15 @@ class Config:
             if not os.getenv(var):
                 raise ValueError(f"Missing required environment variable: {var}")
 
+        # Convert string values to appropriate types
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
         self._super_admin_id = int(os.getenv('SUPER_ADMIN_ID'))
-        self._delete_delay = int(os.getenv('DELETE_DELAY', 30))
+
+        # Proxy settings for Telegram
+        self._proxy = {
+            'proxy_type': 'socks5',  # or 'http' depending on your proxy
         self._db_config = {
             'host': os.getenv('MYSQL_HOST', 'localhost'),
             'port': int(os.getenv('MYSQL_PORT', 3306)),
