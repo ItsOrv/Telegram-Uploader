@@ -38,14 +38,14 @@ class Save:
             # Send to backup group if configured
             if backup_group_id:
                 await self.bot.send_file(backup_group_id, file)
-            return {
-                'file_id': file_id,
+
+            file_info = {
+                'file_id': str(sent_message.id),
                 'group_id': str(group_id),
-                'hash_file': hash_file,
                 'file_name': file.name,
                 'file_size': file.size,
                 'mime_type': file.mime_type,
-                'uploader_id': user_id
+                'uploader_id': user_id,
             }
         except Exception as e:
             logger.error(f"save_file_to_group error: {e}", exc_info=True)
