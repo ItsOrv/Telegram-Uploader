@@ -4,3 +4,8 @@ from dotenv import load_dotenv
 class Config:
     def __init__(self):
         load_dotenv()
+        self._api_id = int(os.getenv('API_ID'))
+        self._api_hash = os.getenv('API_HASH')
+        self._bot_token = os.getenv('BOT_TOKEN')
+
+    @property
