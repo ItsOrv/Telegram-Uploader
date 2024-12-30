@@ -9,3 +9,8 @@ class Config:
         self._bot_token = os.getenv('BOT_TOKEN')
 
     @property
+    def api_id(self):
+        return self._api_id
+
+    @property
+    def api_hash(self):
