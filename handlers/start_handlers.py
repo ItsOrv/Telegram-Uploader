@@ -12,3 +12,8 @@ class StartHandlers:
         logger.info("Initializing StartHandlers")
         self.bot = bot
         self.config = config
+        self.db = db
+        self.keyboards = Keyboards(config)
+        self.constants = Constants(config)
+        logger.debug("StartHandlers initialized successfully")
+
