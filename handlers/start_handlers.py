@@ -17,3 +17,8 @@ class StartHandlers:
         self.constants = Constants(config)
         logger.debug("StartHandlers initialized successfully")
 
+    async def handle_start(self, event):
+        user_id = event.sender_id
+        logger.info(f"Start command received from user {user_id}")
+
+        try:
