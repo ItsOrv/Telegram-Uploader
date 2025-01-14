@@ -22,3 +22,8 @@ class StartHandlers:
         logger.info(f"Start command received from user {user_id}")
 
         try:
+            user = self.db.get_user(user_id)
+            if not user:
+                logger.info(f"New user {user_id} registered")
+                self.db.add_user(user_id)
+
