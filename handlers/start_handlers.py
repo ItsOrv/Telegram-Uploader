@@ -32,3 +32,8 @@ class StartHandlers:
             if start_param:
                 logger.info(f"Start parameter received: {start_param}")
                 return await self._handle_file_download(event, start_param)
+
+            access_level = await check_user_access(self.db, user_id)
+            logger.debug(f"User {user_id} access level: {access_level}")
+
+            if access_level == UserRole.SUPER_ADMIN:
