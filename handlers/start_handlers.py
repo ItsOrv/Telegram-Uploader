@@ -52,3 +52,8 @@ class StartHandlers:
             logger.debug("Displaying super admin panel")
             await event.respond(
                 self.constants.super_admin.WELCOME,
+                buttons=self.keyboards.get_super_admin_panel_buttons()
+            )
+        except Exception as e:
+            logger.error(f"Error in super admin start: {e}", exc_info=True)
+            raise
