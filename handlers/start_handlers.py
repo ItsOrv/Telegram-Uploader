@@ -67,3 +67,8 @@ class StartHandlers:
             )
         except Exception as e:
             logger.error(f"Error in admin start: {e}", exc_info=True)
+            raise
+
+    async def _handle_user_start(self, event):
+        try:
+            logger.debug("Displaying user panel")
