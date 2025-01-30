@@ -77,3 +77,8 @@ class StartHandlers:
                 buttons=self.keyboards.get_user_buttons()
             )
         except Exception as e:
+            logger.error(f"Error in user start: {e}", exc_info=True)
+            raise
+
+    async def _handle_file_download(self, event, file_hash):
+        user_id = event.sender_id
