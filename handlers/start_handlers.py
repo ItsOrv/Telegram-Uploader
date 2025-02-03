@@ -92,3 +92,8 @@ class StartHandlers:
                             ch['channel_id'], user_id
                         )
                     )
+                except Exception:
+                    await event.respond(
+                        self.constants.MANDATORY_JOIN_MESSAGE,
+                        buttons=await self._get_channel_buttons(file_hash)
+                    )
