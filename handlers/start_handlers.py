@@ -112,3 +112,8 @@ class StartHandlers:
             logger.error(f"Error in file download: {e}", exc_info=True)
             await event.respond(self.constants.user.ERROR)
 
+    async def _get_channel_buttons(self, file_hash):
+        buttons = []
+        channels = self.db.get_required_channels()
+        for ch in channels:
+            buttons.append([Button.url(ch['channel_title'], f"https://t.me/{ch['channel_username']}")])
