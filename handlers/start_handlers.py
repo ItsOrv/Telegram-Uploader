@@ -117,3 +117,8 @@ class StartHandlers:
         channels = self.db.get_required_channels()
         for ch in channels:
             buttons.append([Button.url(ch['channel_title'], f"https://t.me/{ch['channel_username']}")])
+        buttons.append([Button.inline("عضو شدم", data=f"check_subscription:{file_hash}")])
+        return buttons
+
+    async def handle_set_main(self, event):
+        admin_id = event.sender_id
