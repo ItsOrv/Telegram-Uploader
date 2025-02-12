@@ -122,3 +122,8 @@ class StartHandlers:
 
     async def handle_set_main(self, event):
         admin_id = event.sender_id
+        group_id = event.chat_id
+        logger.info(f"Setting main group {group_id} for admin {admin_id}")
+        self.db.update_admin_group(admin_id, group_id=group_id)
+        await event.respond("گروه اصلی ست شد")
+
