@@ -9,3 +9,9 @@ class Keyboards:
         return [
             [Button.inline("درخواست آپلود فایل", b"request_upload_file")],
             [Button.inline("پشتیبانی", b"support")]
+        ]
+
+    def get_admin_panel_buttons(self):
+        return [
+            [Button.inline("آپلود فایل", b"upload_file_admin")],
+            [Button.inline("حذف فایل", b"delete_file_admin")]
