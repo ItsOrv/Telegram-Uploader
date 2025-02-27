@@ -15,3 +15,9 @@ class Keyboards:
         return [
             [Button.inline("آپلود فایل", b"upload_file_admin")],
             [Button.inline("حذف فایل", b"delete_file_admin")]
+        ]
+
+    def get_super_admin_panel_buttons(self):
+        return [
+            [Button.inline("مدیریت ادمین ها", b"manage_admins")],
+            [Button.inline("مدیریت کاربران", b"manage_users")],
