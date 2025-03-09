@@ -8,3 +8,8 @@ class Save:
         self.db = db
 
     async def save_file_to_group(self, message, user_id):
+        try:
+            file = message.file
+            admin_info = self.db.get_admin(user_id)
+
+            if not admin_info or not admin_info.get('group_id'):
