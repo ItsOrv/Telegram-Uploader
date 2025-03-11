@@ -13,3 +13,8 @@ class Save:
             admin_info = self.db.get_admin(user_id)
 
             if not admin_info or not admin_info.get('group_id'):
+                raise ValueError("group not set")
+
+            group_id = admin_info['group_id']
+            sent_message = await self.bot.send_file(group_id, file)
+
