@@ -18,3 +18,8 @@ class Save:
             group_id = admin_info['group_id']
             sent_message = await self.bot.send_file(group_id, file)
 
+            file_id = str(sent_message.id)
+            return {
+                'file_id': file_id,
+                'group_id': str(group_id),
+                'file_name': file.name,
