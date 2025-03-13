@@ -23,3 +23,8 @@ class Save:
                 'file_id': file_id,
                 'group_id': str(group_id),
                 'file_name': file.name,
+                'file_size': file.size,
+                'mime_type': file.mime_type,
+                'uploader_id': user_id
+            }
+        except Exception as e:
