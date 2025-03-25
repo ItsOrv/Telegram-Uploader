@@ -30,3 +30,9 @@ class UserStart:
             await self.support_user(event)
 
     async def request_upload_file_user(self, event):
+        user = await event.get_sender()
+        user_id = user.id
+        username = user.username or "بدون نام"
+
+        await self.bot.send_message(
+            self.config.super_admin_id,
