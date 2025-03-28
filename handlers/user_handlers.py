@@ -41,3 +41,8 @@ class UserStart:
         await event.respond("درخواست ارسال شد.")
 
     async def support_user(self, event):
+        await event.respond(
+            "پیام خود را بفرستید:",
+            buttons=[Button.inline("انصراف", b"cancel")]
+        )
+
