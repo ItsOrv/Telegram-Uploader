@@ -13,3 +13,8 @@ class DatabaseManager:
     def _init_db(self):
         c = self.conn.cursor()
         c.execute("""CREATE TABLE IF NOT EXISTS users (
+            user_id INTEGER PRIMARY KEY,
+            has_access INTEGER DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
+        c.execute("""CREATE TABLE IF NOT EXISTS admins (
