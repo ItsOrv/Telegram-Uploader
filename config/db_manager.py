@@ -18,3 +18,8 @@ class DatabaseManager:
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )""")
         c.execute("""CREATE TABLE IF NOT EXISTS admins (
+            user_id INTEGER PRIMARY KEY,
+            group_id INTEGER,
+            group_backup_id INTEGER
+        )""")
+        c.execute("""CREATE TABLE IF NOT EXISTS files (
