@@ -23,3 +23,8 @@ class DatabaseManager:
             group_backup_id INTEGER
         )""")
         c.execute("""CREATE TABLE IF NOT EXISTS files (
+            file_id TEXT PRIMARY KEY,
+            file_name TEXT,
+            hash_file TEXT,
+            group_id INTEGER,
+            admin_id INTEGER,
