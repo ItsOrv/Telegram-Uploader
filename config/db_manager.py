@@ -38,3 +38,8 @@ class DatabaseManager:
                   (user_id, int(has_access)))
         self.conn.commit()
 
+    def get_user(self, user_id):
+        c = self.conn.cursor()
+        c.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
+        row = c.fetchone()
+        return {'user_id': row[0], 'has_access': bool(row[1])} if row else None
