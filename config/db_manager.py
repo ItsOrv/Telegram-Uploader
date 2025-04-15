@@ -43,3 +43,8 @@ class DatabaseManager:
         c.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
         row = c.fetchone()
         return {'user_id': row[0], 'has_access': bool(row[1])} if row else None
+
+    def update_user_access(self, user_id, has_access):
+        c = self.conn.cursor()
+        c.execute("UPDATE users SET has_access = ? WHERE user_id = ?",
+                  (int(has_access), user_id))
