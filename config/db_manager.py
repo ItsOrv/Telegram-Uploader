@@ -58,3 +58,8 @@ class DatabaseManager:
     def add_admin(self, user_id, group_id=None, group_backup_id=None):
         c = self.conn.cursor()
         c.execute("INSERT OR IGNORE INTO admins VALUES (?, ?, ?)",
+                  (user_id, group_id, group_backup_id))
+        self.conn.commit()
+
+    def get_admin(self, user_id):
+        c = self.conn.cursor()
