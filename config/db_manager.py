@@ -22,6 +22,12 @@ class DatabaseManager:
             group_id INTEGER,
             group_backup_id INTEGER
         )""")
+        c.execute("""CREATE TABLE IF NOT EXISTS downloads (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
+            file_id TEXT,
+            download_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
         c.execute("""CREATE TABLE IF NOT EXISTS files (
             file_id TEXT PRIMARY KEY,
             file_name TEXT,
