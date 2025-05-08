@@ -18,3 +18,8 @@ class AdminHandlers:
         )
 
     async def handle_admin_commands(self, event):
+        command = event.data.decode('utf-8')
+        user_id = event.sender_id
+        logger.info(f"Admin command: {command} from {user_id}")
+
+        if command == "upload_file_admin":
