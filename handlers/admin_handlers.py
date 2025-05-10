@@ -23,3 +23,8 @@ class AdminHandlers:
         logger.info(f"Admin command: {command} from {user_id}")
 
         if command == "upload_file_admin":
+            await self.upload_file_admin(event)
+        elif command == "delete_file_admin":
+            await self.delete_file_admin(event)
+        elif command == "back_to_admin_panel":
+            await event.edit("پنل مدیریت", buttons=self.keyboards.get_admin_panel_buttons())
