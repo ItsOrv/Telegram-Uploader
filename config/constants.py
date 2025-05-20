@@ -8,3 +8,4 @@ class Constants:
     SUPPORT_MESSAGE_SENT = "پیام شما ارسال شد."
 
     def __init__(self, config=None):
+        self.config = config
