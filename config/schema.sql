@@ -27,3 +27,7 @@ CREATE TABLE IF NOT EXISTS downloads (
 );
 
 CREATE TABLE IF NOT EXISTS banned_users (
+    user_id INTEGER PRIMARY KEY,
+    ban_reason TEXT,
+    ban_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
