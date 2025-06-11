@@ -19,3 +19,8 @@ class SuperAdminHandlers:
             return
 
         if command == "back_to_super_admin_panel":
+            await event.edit("پنل سوپر ادمین", buttons=self.keyboards.get_super_admin_panel_buttons())
+        elif command == "manage_admins":
+            await self.manage_admins(event)
+        elif command == "manage_users":
+            await self.manage_users(event)
