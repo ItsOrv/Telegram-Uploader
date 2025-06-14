@@ -30,3 +30,8 @@ class SuperAdminHandlers:
             await self.remove_admin(event)
 
     async def manage_admins(self, event):
+        admins = self.db.get_all_admins() or []
+        text = f"تعداد ادمین ها: {len(admins)}"
+        buttons = [
+            [Button.inline("اضافه کردن ادمین", b"add_admin")],
+            [Button.inline("حذف ادمین", b"remove_admin")],
