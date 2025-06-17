@@ -40,3 +40,8 @@ class SuperAdminHandlers:
         await event.edit(text, buttons=buttons)
 
     async def manage_users(self, event):
+        users = self.db.get_all_users() or []
+        text = f"تعداد کاربران: {len(users)}"
+        buttons = [
+            [Button.inline("بن کردن کاربر", b"ban_user")],
+            [Button.inline("برگشت", b"back_to_super_admin_panel")]
