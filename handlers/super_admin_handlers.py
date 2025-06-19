@@ -50,3 +50,8 @@ class SuperAdminHandlers:
 
     async def add_admin(self, event):
         await event.edit("آیدی کاربر را ارسال کنید:",
+                         buttons=[Button.inline("انصراف", b"cancel_add_admin")])
+
+    async def remove_admin(self, event):
+        await event.edit("آیدی ادمین را ارسال کنید:",
+                         buttons=[Button.inline("انصراف", b"cancel_remove_admin")])
