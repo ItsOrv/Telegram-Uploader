@@ -101,5 +101,11 @@ class DatabaseManager:
         c.execute("SELECT f.* FROM files f JOIN downloads d ON f.file_id = d.file_id WHERE d.user_id = ?", (user_id,))
         return c.fetchall()
 
+    def is_banned(self, user_id):
+        c = self.conn.cursor()
+        c.execute("SELECT 1 FROM banned_users WHERE user_id = ?", (user_id,))
+        return bool(c.fetchone())
+
+    def ban_user(self, user_id, reason=None):
     def get_required_channels(self):
         return []
