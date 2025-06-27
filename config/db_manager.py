@@ -122,5 +122,10 @@ class DatabaseManager:
         c.execute("SELECT * FROM admins")
         return c.fetchall()
 
+    def get_all_users(self):
+        c = self.conn.cursor()
+        c.execute("SELECT * FROM users")
+        return c.fetchall()
+
     def get_required_channels(self):
         return []
