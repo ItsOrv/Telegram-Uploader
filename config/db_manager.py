@@ -127,5 +127,10 @@ class DatabaseManager:
         c.execute("SELECT * FROM users")
         return c.fetchall()
 
+    def remove_admin(self, user_id):
+        c = self.conn.cursor()
+        c.execute("DELETE FROM admins WHERE user_id = ?", (user_id,))
+        self.conn.commit()
+
     def get_required_channels(self):
         return []
