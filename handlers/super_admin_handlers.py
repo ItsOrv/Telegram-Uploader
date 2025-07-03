@@ -65,3 +65,8 @@ class SuperAdminHandlers:
                          buttons=[Button.inline("انصراف", b"cancel_ban_user")])
         self.bot.add_event_handler(self._handle_ban_input, __import__('telethon').events.NewMessage(
             from_users=event.sender_id, incoming=True))
+
+    async def _handle_ban_input(self, event):
+        self.bot.remove_event_handler(self._handle_ban_input)
+        try:
+            user_id = int(event.text)
