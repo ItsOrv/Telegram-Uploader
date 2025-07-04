@@ -70,3 +70,8 @@ class SuperAdminHandlers:
         self.bot.remove_event_handler(self._handle_ban_input)
         try:
             user_id = int(event.text)
+            self.db.ban_user(user_id)
+            await event.respond(f"کاربر {user_id} بن شد.")
+        except ValueError:
+            await event.respond("آیدی معتبر نیست.")
+        except Exception as e:
