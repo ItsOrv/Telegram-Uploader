@@ -75,3 +75,8 @@ class SuperAdminHandlers:
         except ValueError:
             await event.respond("آیدی معتبر نیست.")
         except Exception as e:
+            await event.respond(f"خطا: {e}")
+
+    async def unban_user_prompt(self, event):
+        await event.edit("آیدی کاربر را برای رفع بن ارسال کنید:",
+                         buttons=[Button.inline("انصراف", b"cancel_unban_user")])
