@@ -63,6 +63,11 @@ class UserStart:
         if file_info:
             message = await self.bot.get_messages(file_info['group_id'], ids=int(file_info['file_id']))
             sent = await self.bot.send_message(user_id, message)
+            self.db.add_file_download(user_id, file_info['file_id'])
+            await asyncio.sleep(self.config.delete_delay)
+            await self.bot.delete_messages(user_id, sent)
+        else:
+            await self.bot.send_message(user_id, "فایل پیدا نشد")
 
     async def request_upload_file_user(self, event):
         user = await event.get_sender()
