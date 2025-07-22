@@ -50,5 +50,10 @@ class AdminHandlers:
 
     async def set_main_group(self, event):
         group_id = event.chat_id
+        admin_id = event.sender_id
+        self.db.update_admin_group(admin_id, group_id=group_id)
+        await event.respond("گروه اصلی ست شد.")
+
+    async def set_backup_group(self, event):
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
