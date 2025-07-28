@@ -142,5 +142,11 @@ class DatabaseManager:
         row = c.fetchone()
         return {'total_files': row[0] if row else 0}
 
+    def get_system_stats(self):
+        c = self.conn.cursor()
+        c.execute("SELECT COUNT(*) FROM users")
+        users = c.fetchone()[0]
+        c.execute("SELECT COUNT(*) FROM files")
+        files = c.fetchone()[0]
     def get_required_channels(self):
         return []
