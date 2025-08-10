@@ -3,3 +3,8 @@ import os
 import sys
 
 def check():
+    db_file = 'bot.db'
+    if os.path.exists(db_file):
+        print(f"Found sqlite db: {db_file}")
+        print("Run migrate_to_mysql.py to migrate")
+        return True
