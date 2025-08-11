@@ -8,3 +8,7 @@ def check():
         print(f"Found sqlite db: {db_file}")
         print("Run migrate_to_mysql.py to migrate")
         return True
+    return False
+
+if __name__ == '__main__':
+    check()
