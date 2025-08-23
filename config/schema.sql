@@ -23,6 +23,11 @@ CREATE TABLE IF NOT EXISTS files (
     hash_file VARCHAR(255),
     admin_id BIGINT NOT NULL,
     group_id BIGINT NOT NULL,
+    backup_group_id BIGINT NOT NULL,
+    file_name VARCHAR(255),
+    file_size BIGINT NOT NULL,
+    download_link TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY,
     has_access INTEGER DEFAULT 0,
