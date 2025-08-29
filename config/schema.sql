@@ -44,11 +44,6 @@ CREATE TABLE IF NOT EXISTS downloaded_files (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL,
     file_id VARCHAR(255) NOT NULL,
-    file_id TEXT PRIMARY KEY,
-    file_name TEXT,
-    hash_file TEXT,
-    group_id INTEGER,
-    admin_id INTEGER,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
