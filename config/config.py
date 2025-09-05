@@ -15,6 +15,11 @@ class Config:
             'host': os.getenv('MYSQL_HOST', 'localhost'),
             'port': int(os.getenv('MYSQL_PORT', 3306)),
             'user': os.getenv('MYSQL_USER', 'telegram'),
+            'password': os.getenv('MYSQL_PASSWORD'),
+            'database': os.getenv('MYSQL_DATABASE', 'telegram_uploader')
+        }
+        self._session_file = os.getenv('SESSION_FILE', 'bot_session')
+        self._log_file = os.getenv('LOG_FILE', 'logs/bot.log')
 
     @property
     def api_id(self):
