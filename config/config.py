@@ -25,6 +25,11 @@ class Config:
         self._required_channels = os.getenv('REQUIRED_CHANNELS', '').split(',')
         self._log_level = os.getenv('LOG_LEVEL', 'INFO')
 
+    def validate_config(self):
+        required = ['API_ID', 'API_HASH', 'BOT_TOKEN', 'SUPER_ADMIN_ID']
+        for var in required:
+            if not os.getenv(var):
+                raise ValueError(f"Missing required env var: {var}")
 
     @property
     def api_id(self):
