@@ -56,3 +56,8 @@ class Config:
         return self._db_config['host']
 
     @property
+    def mysql_port(self):
+        return self._db_config['port']
+
+    @property
+    def mysql_user(self):
