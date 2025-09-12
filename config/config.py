@@ -61,3 +61,8 @@ class Config:
 
     @property
     def mysql_user(self):
+        return self._db_config['user']
+
+    @property
+    def mysql_password(self):
+        return self._db_config['password']
