@@ -71,3 +71,8 @@ class Config:
     def mysql_database(self):
         return self._db_config['database']
 
+    @property
+    def session_file(self):
+        return self._session_file
+
+    @property
