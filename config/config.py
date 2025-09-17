@@ -76,3 +76,9 @@ class Config:
         return self._session_file
 
     @property
+    def log_file(self):
+        return self._log_file
+
+    @property
+    def max_file_size(self):
+        return self._max_file_size
