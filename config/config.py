@@ -92,3 +92,8 @@ class Config:
         return self._required_channels
 
     @property
+    def log_level(self):
+        return self._log_level
+
+    @property
+    def bot_username(self):
