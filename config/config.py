@@ -97,3 +97,8 @@ class Config:
 
     @property
     def bot_username(self):
+        return getattr(self, '_bot_username', None)
+
+    @bot_username.setter
+    def bot_username(self, value):
+        self._bot_username = value
