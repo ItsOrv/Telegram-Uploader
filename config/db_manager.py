@@ -1,13 +1,14 @@
-import sqlite3
+import mysql.connector
+from mysql.connector import Error
 import os
 import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 class DatabaseManager:
-    def __init__(self, db_path='bot.db'):
-        self.db_path = db_path
-        self.conn = sqlite3.connect(db_path, check_same_thread=False)
+    def __init__(self, config):
+        self.config = config
+        self.connection = None
         self._init_db()
 
     def _init_db(self):
