@@ -15,11 +15,11 @@ class DatabaseManager:
         self.connection = mysql.connector.connect(
             host=self.config.mysql_host,
             port=self.config.mysql_port,
-            has_access INTEGER DEFAULT 0,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )""")
-        c.execute("""CREATE TABLE IF NOT EXISTS admins (
-            user_id INTEGER PRIMARY KEY,
+            user=self.config.mysql_user,
+            password=self.config.mysql_password,
+            database=self.config.mysql_database
+        )
+
             group_id INTEGER,
             group_backup_id INTEGER
         )""")
