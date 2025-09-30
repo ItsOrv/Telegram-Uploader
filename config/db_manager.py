@@ -25,11 +25,11 @@ class DatabaseManager:
             with self.connection.cursor(dictionary=True) as cursor:
                 cursor.execute(query, params)
                 if query.strip().upper().startswith('SELECT'):
-            user_id INTEGER,
-            file_id TEXT,
-            download_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )""")
-        c.execute("""CREATE TABLE IF NOT EXISTS files (
+                    return cursor.fetchall()
+                self.connection.commit()
+                return None
+        except Error as e:
+            print(f"DB error: {e}")
             file_id TEXT PRIMARY KEY,
             file_name TEXT,
             hash_file TEXT,
