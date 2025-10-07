@@ -45,12 +45,11 @@ class DatabaseManager:
                           (has_access, user_id))
 
     def is_admin(self, user_id):
-        c = self.conn.cursor()
-        c.execute("SELECT 1 FROM admins WHERE user_id = ?", (user_id,))
-        return bool(c.fetchone())
+        result = self.execute_query("SELECT 1 FROM admins WHERE user_id = %s", (user_id,))
+        return bool(result)
 
     def add_admin(self, user_id, group_id=None, group_backup_id=None):
-        c = self.conn.cursor()
+        if self.is_admin(user_id):
         c.execute("INSERT OR IGNORE INTO admins VALUES (?, ?, ?)",
                   (user_id, group_id, group_backup_id))
         self.conn.commit()
