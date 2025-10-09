@@ -50,13 +50,13 @@ class DatabaseManager:
 
     def add_admin(self, user_id, group_id=None, group_backup_id=None):
         if self.is_admin(user_id):
-        c.execute("INSERT OR IGNORE INTO admins VALUES (?, ?, ?)",
-                  (user_id, group_id, group_backup_id))
-        self.conn.commit()
+            raise ValueError("already an admin")
+        self.execute_query("INSERT INTO admins (user_id, group_id, group_backup_id) VALUES (%s, %s, %s)",
+                          (user_id, group_id, group_backup_id))
 
     def get_admin(self, user_id):
-        c = self.conn.cursor()
-        c.execute("SELECT * FROM admins WHERE user_id = ?", (user_id,))
+        result = self.execute_query("SELECT * FROM admins WHERE user_id = %s", (user_id,))
+        return result[0] if result else None
         row = c.fetchone()
         return {'user_id': row[0], 'group_id': row[1], 'group_backup_id': row[2]} if row else None
 
