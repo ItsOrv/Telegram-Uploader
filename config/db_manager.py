@@ -57,12 +57,10 @@ class DatabaseManager:
     def get_admin(self, user_id):
         result = self.execute_query("SELECT * FROM admins WHERE user_id = %s", (user_id,))
         return result[0] if result else None
-        row = c.fetchone()
-        return {'user_id': row[0], 'group_id': row[1], 'group_backup_id': row[2]} if row else None
 
-    def get_file(self, file_id):
-        c = self.conn.cursor()
-        c.execute("SELECT * FROM files WHERE file_id = ?", (file_id,))
+    def remove_admin(self, user_id):
+        if not self.is_admin(user_id):
+            raise ValueError("not an admin")
         row = c.fetchone()
         if row:
             return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
