@@ -63,11 +63,8 @@ class DatabaseManager:
             raise ValueError("not an admin")
         self.execute_query("DELETE FROM admins WHERE user_id = %s", (user_id,))
 
-    def get_file_by_hash(self, file_hash):
-        c = self.conn.cursor()
-        c.execute("SELECT * FROM files WHERE hash_file = ?", (file_hash,))
-        row = c.fetchone()
-        if row:
+    def get_all_admins(self):
+        return self.execute_query("SELECT * FROM admins ORDER BY id DESC") or []
             return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
                     'group_id': row[3], 'admin_id': row[4]}
         return None
