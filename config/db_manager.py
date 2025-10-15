@@ -65,12 +65,9 @@ class DatabaseManager:
 
     def get_all_admins(self):
         return self.execute_query("SELECT * FROM admins ORDER BY id DESC") or []
-            return {'file_id': row[0], 'file_name': row[1], 'hash_file': row[2],
-                    'group_id': row[3], 'admin_id': row[4]}
-        return None
 
-    def add_file_download(self, user_id, file_id):
-        c = self.conn.cursor()
+    def get_all_users(self):
+        return self.execute_query("SELECT * FROM users") or []
         c.execute("INSERT INTO downloads (user_id, file_id) VALUES (?, ?)", (user_id, file_id))
         self.conn.commit()
 
