@@ -68,13 +68,10 @@ class DatabaseManager:
 
     def get_all_users(self):
         return self.execute_query("SELECT * FROM users") or []
-        c.execute("SELECT f.* FROM files f JOIN downloads d ON f.file_id = d.file_id WHERE d.user_id = ?", (user_id,))
-        return c.fetchall()
 
     def is_banned(self, user_id):
-        c = self.conn.cursor()
-        c.execute("SELECT 1 FROM banned_users WHERE user_id = ?", (user_id,))
-        return bool(c.fetchone())
+        result = self.execute_query("SELECT 1 FROM banned_users WHERE user_id = %s", (user_id,))
+        return bool(result)
 
     def ban_user(self, user_id, reason=None):
         if not self.get_user(user_id):
