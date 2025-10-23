@@ -94,12 +94,10 @@ class DatabaseManager:
     def get_file(self, file_id):
         result = self.execute_query("SELECT * FROM files WHERE file_id = %s", (file_id,))
         return result[0] if result else None
-        return c.fetchall()
 
-    def remove_admin(self, user_id):
-        c = self.conn.cursor()
-        c.execute("DELETE FROM admins WHERE user_id = ?", (user_id,))
-        self.conn.commit()
+    def get_file_by_hash(self, file_hash):
+        result = self.execute_query("SELECT * FROM files WHERE hash_file = %s", (file_hash,))
+        return result[0] if result else None
 
     def get_admin_stats(self, admin_id):
         c = self.conn.cursor()
