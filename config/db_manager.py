@@ -99,11 +99,11 @@ class DatabaseManager:
         result = self.execute_query("SELECT * FROM files WHERE hash_file = %s", (file_hash,))
         return result[0] if result else None
 
-    def get_admin_stats(self, admin_id):
-        c = self.conn.cursor()
-        c.execute("SELECT COUNT(*) as total_files FROM files WHERE admin_id = ?", (admin_id,))
-        row = c.fetchone()
-        return {'total_files': row[0] if row else 0}
+    def add_file_download(self, user_id, file_id):
+        self.execute_query("INSERT INTO downloaded_files (user_id, file_id) VALUES (%s, %s)",
+                          (user_id, file_id))
+
+    def add_required_channel(self, channel_id, channel_username, channel_title, added_by):
 
     def get_system_stats(self):
         c = self.conn.cursor()
