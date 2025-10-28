@@ -109,6 +109,11 @@ class DatabaseManager:
                           (channel_id, channel_username, channel_title, added_by))
 
     def get_required_channels(self):
+        return self.execute_query("SELECT * FROM required_channels WHERE is_active = TRUE") or []
+
+    def update_admin_group(self, admin_id, group_id=None, backup_group_id=None):
+        if group_id is not None:
+            self.execute_query("UPDATE admins SET group_id = %s WHERE user_id = %s", (group_id, admin_id))
 
     def get_system_stats(self):
         c = self.conn.cursor()
