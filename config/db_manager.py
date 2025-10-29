@@ -114,11 +114,13 @@ class DatabaseManager:
     def update_admin_group(self, admin_id, group_id=None, backup_group_id=None):
         if group_id is not None:
             self.execute_query("UPDATE admins SET group_id = %s WHERE user_id = %s", (group_id, admin_id))
+        if backup_group_id is not None:
+            self.execute_query("UPDATE admins SET group_backup_id = %s WHERE user_id = %s", (backup_group_id, admin_id))
 
     def get_system_stats(self):
-        c = self.conn.cursor()
-        c.execute("SELECT COUNT(*) FROM users")
-        users = c.fetchone()[0]
+        result = self.execute_query("""SELECT
+            (SELECT COUNT(*) FROM users) as total_users,
+            (SELECT COUNT(*) FROM files) as total_files,
         c.execute("SELECT COUNT(*) FROM files")
         files = c.fetchone()[0]
         return {'total_users': users, 'total_files': files}
