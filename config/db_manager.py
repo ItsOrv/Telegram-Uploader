@@ -121,12 +121,11 @@ class DatabaseManager:
         result = self.execute_query("""SELECT
             (SELECT COUNT(*) FROM users) as total_users,
             (SELECT COUNT(*) FROM files) as total_files,
-        c.execute("SELECT COUNT(*) FROM files")
-        files = c.fetchone()[0]
-        return {'total_users': users, 'total_files': files}
+            (SELECT COUNT(*) FROM admins) as total_admins""")
+        return result[0] if result else None
 
-    def add_required_channel(self, channel_id, channel_username, channel_title, added_by):
-        c = self.conn.cursor()
+    def close(self):
+        if self.connection and self.connection.is_connected():
         c.execute("INSERT OR IGNORE INTO required_channels (channel_id, channel_username, channel_title, added_by) VALUES (?, ?, ?, ?)",
                   (channel_id, channel_username, channel_title, added_by))
         self.conn.commit()
