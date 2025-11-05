@@ -1,6 +1,10 @@
 from telethon import TelegramClient
-import os
-from dotenv import load_dotenv
+from config.config import Config
+from handlers.admin_handlers import AdminHandlers
+from handlers.super_admin_handlers import SuperAdminHandlers
+from handlers.user_handlers import UserStart
+from handlers.start_handlers import StartHandlers
+from utils.keyboards import Keyboards
 import asyncio
 
 load_dotenv()
