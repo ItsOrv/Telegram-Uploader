@@ -12,10 +12,13 @@ from config.logger_config import logger
 import asyncio
 
 async def main():
+    config = Config()
+    bot = TelegramClient('bot_session', config.api_id, config.api_hash)
+    await bot.start(bot_token=config.bot_token)
 
-async def main():
-    bot = TelegramClient(
-        'bot_session',
+    db = DatabaseManager(config)
+
+    admin_handlers = AdminHandlers(bot, config, db)
         int(os.getenv('API_ID')),
         os.getenv('API_HASH')
     )
