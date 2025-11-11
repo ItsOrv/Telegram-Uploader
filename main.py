@@ -24,6 +24,10 @@ async def main():
     start_handlers = StartHandlers(bot, config, db)
 
     from telethon import events
+    bot.add_event_handler(start_handlers.handle_start, events.NewMessage(pattern='/start'))
+
+    logger.info("Bot started")
     await bot.run_until_disconnected()
 
-asyncio.run(main())
+if __name__ == '__main__':
+    asyncio.run(main())
