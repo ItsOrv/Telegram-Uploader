@@ -15,6 +15,11 @@ def migrate(sqlite_path, mysql_config):
     cur = my.cursor()
 
     rows = sq.execute("SELECT * FROM users").fetchall()
+    for r in rows:
+        try:
+            cur.execute("INSERT IGNORE INTO users (user_id, has_access) VALUES (%s, %s)",
+                        (r['user_id'], bool(r['has_access'])))
+        except Exception as e:
 
 if __name__ == '__main__':
     migrate()
