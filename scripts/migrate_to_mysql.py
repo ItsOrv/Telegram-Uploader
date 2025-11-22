@@ -30,6 +30,10 @@ def migrate(sqlite_path, mysql_config):
         except Exception as e:
             print(f"  admin {r['user_id']}: {e}")
 
+    my.commit()
+    print("Migration done")
+    sq.close()
+    my.close()
 
 if __name__ == '__main__':
-    migrate()
+    import argparse
