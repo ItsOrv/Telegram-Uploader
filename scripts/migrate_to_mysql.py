@@ -37,3 +37,8 @@ def migrate(sqlite_path, mysql_config):
 
 if __name__ == '__main__':
     import argparse
+    from dotenv import load_dotenv
+    load_dotenv()
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--sqlite', default='bot.db')
