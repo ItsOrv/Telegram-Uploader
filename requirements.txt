@@ -1,2 +1,7 @@
 telethon==1.38.1
 python-dotenv==1.0.1
+colorama==0.4.6
+
+#sudo apt install mysql-client-core-8.0
+mysql-connector-python==9.2.0
+# Dependencies for Telethon
