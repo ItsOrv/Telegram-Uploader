@@ -11,3 +11,8 @@ for i in $(seq 1 $MAX); do
         exit 0
     fi
     echo "  attempt $i/$MAX..."
+    sleep 2
+done
+
+echo "MySQL not ready after $MAX attempts"
+exit 1
