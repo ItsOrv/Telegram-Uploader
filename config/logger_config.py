@@ -4,4 +4,8 @@ from colorama import Fore, Style, init
 
 init(autoreset=True)
 
-logger = logging.getLogger(__name__)
+class ColoredFormatter(logging.Formatter):
+    COLORS = {
+        logging.DEBUG: Fore.CYAN,
+        logging.INFO: Fore.GREEN,
+        logging.WARNING: Fore.YELLOW,
