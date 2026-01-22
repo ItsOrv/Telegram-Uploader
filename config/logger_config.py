@@ -14,3 +14,8 @@ class ColoredFormatter(logging.Formatter):
     }
 
     def format(self, record):
+        color = self.COLORS.get(record.levelno, '')
+        record.levelname = f"{color}{record.levelname}{Style.RESET_ALL}"
+        return super().format(record)
+
+log_level = getattr(logging, os.getenv('LOG_LEVEL', 'INFO').upper(), logging.INFO)
