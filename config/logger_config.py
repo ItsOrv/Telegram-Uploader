@@ -24,3 +24,8 @@ logger = logging.getLogger('telegram_uploader')
 logger.setLevel(log_level)
 
 if not logger.handlers:
+    console = logging.StreamHandler()
+    console.setLevel(log_level)
+    console.setFormatter(ColoredFormatter(
+        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    ))
