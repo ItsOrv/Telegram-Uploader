@@ -17,6 +17,11 @@ async def init_bot(bot, config):
         if not bot_info.username:
             raise ValueError("unable to get bot username")
         config.bot_username = bot_info.username
+        logger.info(f"Bot initialized: @{config.bot_username}")
+    except Exception as e:
+        logger.error(f"Error initializing bot: {e}", exc_info=True)
+        raise
+
 async def main():
     config = Config()
     bot = TelegramClient('bot_session', config.api_id, config.api_hash)
