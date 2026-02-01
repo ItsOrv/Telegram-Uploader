@@ -23,11 +23,12 @@ async def init_bot(bot, config):
         raise
 
 async def main():
-    config = Config()
-    bot = TelegramClient('bot_session', config.api_id, config.api_hash)
-    await bot.start(bot_token=config.bot_token)
+    try:
+        config = Config()
+        bot = TelegramClient('bot_session', config.api_id, config.api_hash)
+        await bot.start(bot_token=config.bot_token)
 
-    db = DatabaseManager(config)
+        db = DatabaseManager(config)
 
     admin_handlers = AdminHandlers(bot, config, db)
     super_admin_handlers = SuperAdminHandlers(bot, config, admin_handlers, db)
