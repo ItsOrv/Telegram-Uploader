@@ -34,9 +34,12 @@ async def main():
 
         admin_handlers = AdminHandlers(bot, config, db)
         super_admin_handlers = SuperAdminHandlers(bot, config, admin_handlers, db)
+        user_start = UserStart(bot, config, db)
+        start_handlers = StartHandlers(bot, config, db)
 
-    logger.info("Bot started")
-    await bot.run_until_disconnected()
+        from telethon import events
+        bot.add_event_handler(start_handlers.handle_start, events.NewMessage(pattern='/start'))
+
 
 if __name__ == '__main__':
     asyncio.run(main())
