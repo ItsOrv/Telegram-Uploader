@@ -1,4 +1,9 @@
+import functools
+from telethon import events
+import logging
+import json
 from enum import Enum, auto
+from functools import wraps
 from config.logger_config import logger
 
 class UserRole(Enum):
@@ -20,6 +25,7 @@ class SecurityManager:
     def check_banned(self, user_id, db):
         return db.is_banned(user_id)
 
+def require_roles(*required_roles):
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
         if db.is_banned(user_id):
