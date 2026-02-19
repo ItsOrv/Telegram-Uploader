@@ -26,6 +26,12 @@ class SecurityManager:
         return db.is_banned(user_id)
 
 def require_roles(*required_roles):
+    def decorator(func):
+        @wraps(func)
+        async def wrapper(self, event, *args, **kwargs):
+            user_id = event.sender_id
+            try:
+                user_role = await check_user_access(self.db, user_id)
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
         if db.is_banned(user_id):
