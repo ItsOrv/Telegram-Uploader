@@ -10,3 +10,8 @@ class BotUtils:
 
     def init_db(self, config):
         try:
+            logger.info("Initializing database connection for BotUtils")
+            self.db = DatabaseManager(config)
+            logger.debug("Database connection initialized successfully")
+        except Exception as e:
+            logger.error(f"Failed to initialize database: {e}", exc_info=True)
