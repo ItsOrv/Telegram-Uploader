@@ -15,3 +15,8 @@ class BotUtils:
             logger.debug("Database connection initialized successfully")
         except Exception as e:
             logger.error(f"Failed to initialize database: {e}", exc_info=True)
+            raise
+
+    def is_admin(self, user_id):
+        try:
+            return bool(self.db.get_admin(user_id))
