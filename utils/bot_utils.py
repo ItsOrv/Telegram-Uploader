@@ -25,3 +25,8 @@ class BotUtils:
             return False
 
     def get_group_id(self, admin_id, group_type):
+        try:
+            admin_info = self.db.get_admin(admin_id)
+            if admin_info:
+                if group_type == "primary":
+                    return admin_info['group_id']
