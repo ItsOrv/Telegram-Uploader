@@ -30,3 +30,8 @@ class BotUtils:
             if admin_info:
                 if group_type == "primary":
                     return admin_info['group_id']
+                elif group_type == "backup":
+                    return admin_info['group_backup_id']
+            return None
+        except Exception as e:
+            logger.error(f"Error getting group ID for {admin_id}: {e}", exc_info=True)
