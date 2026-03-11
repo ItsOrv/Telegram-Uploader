@@ -35,3 +35,8 @@ class BotUtils:
             return None
         except Exception as e:
             logger.error(f"Error getting group ID for {admin_id}: {e}", exc_info=True)
+            return None
+
+    def save_group(self, admin_id, group_id, group_type):
+        try:
+            if not self.db:
