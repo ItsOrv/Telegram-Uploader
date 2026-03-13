@@ -40,3 +40,8 @@ class BotUtils:
     def save_group(self, admin_id, group_id, group_type):
         try:
             if not self.db:
+                raise RuntimeError("Database not initialized")
+            if group_type == "main":
+                self.db.update_admin_group(admin_id, group_id=group_id)
+            else:
+                self.db.update_admin_group(admin_id, backup_group_id=group_id)
