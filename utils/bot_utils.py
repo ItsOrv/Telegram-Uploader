@@ -75,3 +75,8 @@ class BotUtils:
         try:
             if not self.db:
                 return False
+            admin = self.db.get_admin(admin_id)
+            return bool(admin and admin.get('group_id') and admin.get('group_backup_id'))
+        except Exception as e:
+            logger.error(f"Error checking admin groups for {admin_id}: {e}", exc_info=True)
+            return False
