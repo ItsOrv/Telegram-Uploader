@@ -157,6 +157,12 @@ class DatabaseManager:
             (SELECT COUNT(*) FROM admins) as total_admins""")
         return result[0] if result else None
 
+    def export_database(self, backup_path=None):
+        import subprocess, datetime
+        try:
+            default_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'backups')
+            backup_dir = os.path.dirname(backup_path) if backup_path else default_dir
+            os.makedirs(backup_dir, exist_ok=True)
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
