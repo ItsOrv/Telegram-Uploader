@@ -168,6 +168,11 @@ class DatabaseManager:
                 backup_path = os.path.join(backup_dir, f'backup_{ts}.sql')
             env = os.environ.copy()
             env['MYSQL_PWD'] = self.config.mysql_password
+            dump_cmd = ['mysqldump', f'--host={self.config.mysql_host}',
+                        f'--port={self.config.mysql_port}', f'--user={self.config.mysql_user}',
+                        '--single-transaction', self.config.mysql_database]
+            with open(backup_path, 'w') as f:
+                proc = subprocess.Popen(dump_cmd, stdout=f, stderr=subprocess.PIPE,
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
