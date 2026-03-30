@@ -173,6 +173,12 @@ class DatabaseManager:
                         '--single-transaction', self.config.mysql_database]
             with open(backup_path, 'w') as f:
                 proc = subprocess.Popen(dump_cmd, stdout=f, stderr=subprocess.PIPE,
+                                        universal_newlines=True, env=env)
+                _, err = proc.communicate()
+                if proc.returncode != 0:
+                    raise Exception(f"mysqldump failed: {err}")
+            return backup_path
+        except Exception as e:
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
