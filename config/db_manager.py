@@ -179,6 +179,11 @@ class DatabaseManager:
                     raise Exception(f"mysqldump failed: {err}")
             return backup_path
         except Exception as e:
+            raise Exception(f"Failed to export database: {e}")
+
+    def import_database(self, backup_path):
+        import subprocess
+        if not os.path.exists(backup_path):
     def close(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
