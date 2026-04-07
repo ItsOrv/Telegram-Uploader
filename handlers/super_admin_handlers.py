@@ -87,3 +87,9 @@ class SuperAdminHandlers:
         user_id = event.sender_id
         try:
             backup_path = self.db.export_database()
+            await self.bot.send_file(user_id, backup_path, caption="database backup")
+            import os
+            os.remove(backup_path)
+        except Exception as e:
+            logger.error(f"Backup error: {e}", exc_info=True)
+            await event.respond(f"خطا در تهیه بکاپ: {e}")
