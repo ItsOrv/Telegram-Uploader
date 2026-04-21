@@ -20,8 +20,11 @@ A powerful Telegram bot for managing file uploads in groups with advanced admin 
 
 1. Clone the repository:
 ```bash
-3. Copy `.env.example` to `.env` and fill in your credentials
-4. Run: `python main.py`
+git clone https://github.com/yourusername/Telegram-Uploader.git
+cd Telegram-Uploader
+```
+
+2. Copy example environment file and configure:
 
 ## Environment Variables
 - `API_ID` - Telegram API ID
