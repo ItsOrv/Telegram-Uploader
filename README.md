@@ -30,6 +30,12 @@ cp .env.example .env
 ```
 Edit `.env` with your credentials and settings.
 
+3. Setup using Docker (Recommended):
+```bash
+docker-compose up --build
+```
+
+OR Manual Setup:
 
 ## Environment Variables
 - `API_ID` - Telegram API ID
