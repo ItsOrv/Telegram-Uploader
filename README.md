@@ -36,6 +36,11 @@ docker-compose up --build
 ```
 
 OR Manual Setup:
+```bash
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+
 
 ## Environment Variables
 - `API_ID` - Telegram API ID
