@@ -74,3 +74,8 @@ Configure these in `.env`:
 ## Maintenance
 - Logs are stored in `logs/bot.log`
 - Database backups recommended daily
+- Monitor disk usage for uploaded files
+
+## Security Notes
+- Keep your API credentials secure
+- Regularly update the allowed file types
