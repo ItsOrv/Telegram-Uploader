@@ -79,3 +79,8 @@ Configure these in `.env`:
 ## Security Notes
 - Keep your API credentials secure
 - Regularly update the allowed file types
+- Monitor user activity for abuse
+- Backup important data regularly
+
+## License
+MIT License - See LICENSE file for details
