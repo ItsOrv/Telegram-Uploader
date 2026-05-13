@@ -49,7 +49,11 @@ async def main():
         start_handlers = StartHandlers(bot, config, db)
 
         # Initialize utilities
-        bot.add_event_handler(start_handlers.handle_start, events.NewMessage(pattern='/start'))
+        keyboards = Keyboards(config)
+        send = Send(bot, config)
+        bot_utils = BotUtils(bot)
+        bot_utils.init_db(config)
+
 
         logger.info("Bot started successfully")
         await bot.run_until_disconnected()
