@@ -54,6 +54,9 @@ async def main():
         bot_utils = BotUtils(bot)
         bot_utils.init_db(config)
 
+        # Register all handlers
+        handler_registrar = HandlerRegistrar(bot, admin_handlers, super_admin_handlers, user_start, start_handlers)
+        handler_registrar.register_handlers()
 
         logger.info("Bot started successfully")
         await bot.run_until_disconnected()
