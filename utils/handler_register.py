@@ -5,3 +5,8 @@ class HandlerRegistrar:
     def __init__(self, bot, admin_handlers, super_admin_handlers, user_start, start_handlers):
         self.bot = bot
         self.admin_handlers = admin_handlers
+        self.super_admin_handlers = super_admin_handlers
+        self.user_start = user_start
+        self.start_handlers = start_handlers
+
+    def register_handlers(self):
