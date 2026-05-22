@@ -20,3 +20,7 @@ class HandlerRegistrar:
         except Exception as e:
             logger.error(f"Error registering handlers: {e}", exc_info=True)
             raise
+
+    def _register_command_handlers(self):
+        self.bot.add_event_handler(self.start_handlers.handle_start, events.NewMessage(pattern='/start'))
+        self.bot.add_event_handler(self.start_handlers.handle_set_main, events.NewMessage(pattern='/set_main'))
