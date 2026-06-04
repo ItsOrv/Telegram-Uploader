@@ -64,3 +64,7 @@ class HandlerRegistrar:
     def _register_user_handlers(self):
         self.bot.add_event_handler(self.user_start.handle_user_commands, events.CallbackQuery(data=b"request_upload_file"))
         self.bot.add_event_handler(self.user_start.handle_user_commands, events.CallbackQuery(data=b"support"))
+        self.bot.add_event_handler(
+            self.user_start.handle_user_commands,
+            events.CallbackQuery(data=lambda data: data.startswith(b"check_membership:"))
+        )
