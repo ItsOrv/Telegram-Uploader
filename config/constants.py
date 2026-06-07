@@ -1,3 +1,9 @@
+from config.logger_config import logger
+
+class FileConstants:
+    NOT_FOUND = "فایل مورد نظر یافت نشد."
+    DELETE = type('obj', (object,), {'PENDING': "فایل در چند ثانیه دیگر حذف خواهد شد."})()
+
 class Constants:
     WELCOME_MESSAGE = "سلام! به ربات خوش آمدید."
     ADMIN_PANEL_MESSAGE = "پنل مدیریت"
