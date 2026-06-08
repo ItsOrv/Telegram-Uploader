@@ -4,6 +4,12 @@ class FileConstants:
     NOT_FOUND = "فایل مورد نظر یافت نشد."
     DELETE = type('obj', (object,), {'PENDING': "فایل در چند ثانیه دیگر حذف خواهد شد."})()
 
+class AdminConstants:
+    UPLOAD_REQUEST = {
+        'NEW': "درخواست آپلود جدید:\nکاربر: {user_id}\nیوزرنیم: @{username}"
+    }
+
+class SuperAdminConstants:
 class Constants:
     WELCOME_MESSAGE = "سلام! به ربات خوش آمدید."
     ADMIN_PANEL_MESSAGE = "پنل مدیریت"
