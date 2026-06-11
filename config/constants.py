@@ -24,6 +24,12 @@ class Constants:
     SUPPORT_PROMPT = "پیام خود را بفرستید:"
     SUPPORT_MESSAGE_SENT = "پیام شما ارسال شد."
     SET_GROUP_HELP = "ابتدا گروه اصلی و بکاپ را ست کنید."
+    SET_MAIN_GROUP_SUCCESS = "گروه اصلی با موفقیت ست شد."
+    SET_BACKUP_GROUP_SUCCESS = "گروه بکاپ با موفقیت ست شد."
 
     def __init__(self, config=None):
         self.config = config
+        self.file = FileConstants()
+        self.admin = AdminConstants()
+        self.super_admin = SuperAdminConstants()
+        self.user = UserConstants()
