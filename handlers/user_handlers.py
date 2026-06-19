@@ -29,8 +29,11 @@ class UserStart:
 
         start_param = event.message.message.split(' ')[1] if len(event.message.message.split(' ')) > 1 else None
 
-            buttons=self.keyboards.get_user_buttons()
-        )
+        if start_param:
+            file_hash = start_param
+            logger.debug(f"Start parameter received: {file_hash}")
+
+            if await self.check_user_membership(user_id):
 
     async def check_user_membership(self, user_id):
         channels = self.db.get_required_channels()
