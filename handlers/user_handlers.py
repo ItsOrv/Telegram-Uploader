@@ -34,6 +34,11 @@ class UserStart:
             logger.debug(f"Start parameter received: {file_hash}")
 
             if await self.check_user_membership(user_id):
+                logger.info(f"User {user_id} membership verified, forwarding file {file_hash}")
+                await self.forward_message(file_hash, user_id)
+            else:
+                logger.warning(f"User {user_id} needs to join required channels")
+                await event.respond(
 
     async def check_user_membership(self, user_id):
         channels = self.db.get_required_channels()
