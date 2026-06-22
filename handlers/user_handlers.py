@@ -39,6 +39,11 @@ class UserStart:
             else:
                 logger.warning(f"User {user_id} needs to join required channels")
                 await event.respond(
+                    self.constants.MANDATORY_JOIN_MESSAGE,
+                    buttons=await self.get_required_channels_buttons(file_hash)
+                )
+        else:
+            logger.debug(f"Displaying welcome message for user {user_id}")
 
     async def check_user_membership(self, user_id):
         channels = self.db.get_required_channels()
