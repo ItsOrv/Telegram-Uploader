@@ -44,8 +44,13 @@ class UserStart:
                 )
         else:
             logger.debug(f"Displaying welcome message for user {user_id}")
+            await event.respond(
+                self.constants.WELCOME_MESSAGE,
+                buttons=self.keyboards.get_user_buttons()
+            )
 
     async def check_user_membership(self, user_id):
+        logger.debug(f"Checking channel memberships for user {user_id}")
         channels = self.db.get_required_channels()
         for ch in channels:
             if not await self.is_user_member(user_id, ch['channel_id']):
