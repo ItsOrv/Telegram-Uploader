@@ -58,14 +58,15 @@ class UserStart:
                 logger.info(f"User {user_id} is not a member of channel {channel['channel_id']}")
                 return False
 
+        logger.debug(f"User {user_id} is member of all required channels")
         return True
 
     async def is_user_member(self, user_id, channel_id):
         try:
-            from telethon.tl.types import ChannelParticipant
             participant = await self.bot(GetParticipantRequest(channel_id, user_id))
-            return isinstance(participant.participant, ChannelParticipant)
-        except Exception:
+            is_member = isinstance(participant.participant, ChannelParticipant)
+            logger.debug(f"Channel {channel_id} membership check for user {user_id}: {is_member}")
+            return is_member
             return False
 
     async def handle_user_commands(self, event):
