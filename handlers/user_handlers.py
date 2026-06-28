@@ -67,8 +67,13 @@ class UserStart:
             is_member = isinstance(participant.participant, ChannelParticipant)
             logger.debug(f"Channel {channel_id} membership check for user {user_id}: {is_member}")
             return is_member
+        except Exception as e:
+            logger.error(f"Channel membership check failed for user {user_id}, channel {channel_id}: {e}", exc_info=True)
             return False
 
+    async def get_required_channels_buttons(self, file_hash):
+        logger.debug("Getting required channels buttons")
+        buttons = []
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
