@@ -74,6 +74,11 @@ class UserStart:
     async def get_required_channels_buttons(self, file_hash):
         logger.debug("Getting required channels buttons")
         buttons = []
+        channels = self.db.get_required_channels()
+
+        for channel in channels:
+            buttons.append([Button.url(channel['channel_name'], f"https://t.me/{channel['channel_id']}")])
+
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
