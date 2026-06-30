@@ -79,6 +79,11 @@ class UserStart:
         for channel in channels:
             buttons.append([Button.url(channel['channel_name'], f"https://t.me/{channel['channel_id']}")])
 
+        buttons.append([Button.inline("عضو شدم", data=f"check_membership:{file_hash}")])
+        logger.debug(f"Created buttons for {len(channels)} channels")
+        return buttons
+
+    async def forward_message(self, file_hash, user_id):
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
