@@ -99,6 +99,11 @@ class UserStart:
                 logger.info(f"File {file_hash} forwarded successfully to user {user_id}")
 
                 # Handle auto-delete
+                await self.bot.send_message(user_id, f"{self.constants.file.DELETE.PENDING}")
+                await asyncio.sleep(self.config.delete_delay)
+                await self.bot.delete_messages(user_id, sent_message)
+                logger.debug(f"Auto-deleted message for user {user_id}")
+
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
