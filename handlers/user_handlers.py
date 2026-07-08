@@ -104,6 +104,11 @@ class UserStart:
                 await self.bot.delete_messages(user_id, sent_message)
                 logger.debug(f"Auto-deleted message for user {user_id}")
 
+            except Exception as e:
+                logger.error(f"Error forwarding file {file_hash} to user {user_id}: {e}", exc_info=True)
+                await self.bot.send_message(user_id, self.constants.ERROR_MESSAGE)
+        else:
+            logger.warning(f"File {file_hash} not found for user {user_id}")
     async def handle_user_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
