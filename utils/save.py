@@ -11,11 +11,6 @@ class Save:
         self.db = db
         logger.debug("Save utility initialized successfully")
 
-    def get_file_caption(self, original_caption: str = None) -> str:
-        """Get complete caption with default text."""
-        default_caption = self.db.get_config('default_caption')
-        default_text = default_caption.get('value', '') if default_caption else ''
-
         if original_caption:
             return f"{original_caption}\n\n{default_text}"
         return default_text
