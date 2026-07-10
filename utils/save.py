@@ -48,10 +48,12 @@ class Save:
             self.db.add_file(
                 file_id=file_info['file_id'],
                 hash_file=hash_file,
+                admin_id=user_id,
+                group_id=group_id,
+                backup_group_id=backup_group_id,
                 file_name=file_info['file_name'],
                 file_size=file_info['file_size'],
-                mime_type=file_info['mime_type'],
-                uploader_id=user_id
+                download_link=download_link
             )
 
             logger.info(f"File saved successfully: {hash_file}")
