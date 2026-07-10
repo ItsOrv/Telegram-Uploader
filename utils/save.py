@@ -11,10 +11,6 @@ class Save:
         self.db = db
         logger.debug("Save utility initialized successfully")
 
-        if original_caption:
-            return f"{original_caption}\n\n{default_text}"
-        return default_text
-
     async def save_file_to_group(self, message, user_id):
         """Save file to group and database."""
         try:
@@ -34,6 +30,7 @@ class Save:
             if backup_group_id:
                 await self.bot.send_file(backup_group_id, file)
 
+            raw = f"{sent_message.id}{group_id}{user_id}"
             file_info = {
                 'file_id': str(sent_message.id),
                 'group_id': str(group_id),
