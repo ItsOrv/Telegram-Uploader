@@ -130,6 +130,8 @@ class AdminHandlers:
         row = await loop.run_in_executor(None, self.db.delete_file, file_hash)
         try:
             await self.bot.delete_messages(int(row['group_id']), int(row['file_id']))
+        except Exception as e:
+            logger.warning(f"DB row removed but group message delete failed for {file_hash}: {e}")
 
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
