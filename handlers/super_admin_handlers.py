@@ -91,9 +91,14 @@ class SuperAdminHandlers:
             loop = asyncio.get_event_loop()
             backup_path = await asyncio.wait_for(
                 loop.run_in_executor(None, lambda: self.db.export_database(timeout=DB_EXPORT_TIMEOUT)),
+                timeout=DB_EXPORT_TIMEOUT + 5
+            )
             await self.bot.send_file(user_id, backup_path, caption="database backup")
             import os
             os.remove(backup_path)
+        except asyncio.TimeoutError:
+            logger.error("Database export timed out")
+            await event.respond("تهیه بکاپ دیتابیس بیش از حد طول کشید و لغو شد. لطفا دوباره تلاش کنید.")
         except Exception as e:
             logger.error(f"Backup error: {e}", exc_info=True)
             await event.respond(f"خطا در تهیه بکاپ: {e}")
