@@ -11,6 +11,7 @@ from utils.security import require_roles, UserRole
 from utils.save import Save
 from config.logger_config import logger
 
+FILE_DELETE_TIMEOUT = 15
 
 class AdminHandlers:
     def __init__(self, bot, config, db):
@@ -99,9 +100,11 @@ class AdminHandlers:
             chats=event.chat_id, incoming=True
         ))
 
-    @require_roles(UserRole.ADMIN)
+    @require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def delete_file_admin(self, event):
-        await event.edit("هش فایل را ارسال کنید:")
+        await event.edit("هش فایل را برای حذف ارسال کنید:")
+
+        async def handle_hash(hash_event):
 
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
