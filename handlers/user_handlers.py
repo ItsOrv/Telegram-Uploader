@@ -147,15 +147,14 @@ class UserStart:
                 self.constants.MANDATORY_JOIN_MESSAGE,
                 buttons=await self.get_required_channels_buttons(file_hash)
             )
-        else:
-            await self.bot.send_message(user_id, "فایل پیدا نشد")
 
     async def request_upload_file_user(self, event):
         user = await event.get_sender()
         user_id = user.id
-        username = user.username or "بدون نام"
+        username = user.username or "بدون نام کاربری"
+        logger.info(f"Upload request from user {user_id} ({username})")
 
-        await self.bot.send_message(
+        try:
             self.config.super_admin_id,
             f"درخواست آپلود از کاربر {user_id} (@{username})"
         )
