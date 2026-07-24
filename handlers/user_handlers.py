@@ -165,6 +165,11 @@ class UserStart:
             await self.bot.send_message(
                 self.config.super_admin_id,
                 self.constants.admin.UPLOAD_REQUEST['NEW'].format(
+                    user_id=user_id,
+                    username=username
+                ),
+                buttons=buttons
+            )
 
     async def support_user(self, event):
         await event.respond(
