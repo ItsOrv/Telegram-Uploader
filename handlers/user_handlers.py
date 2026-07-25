@@ -171,6 +171,11 @@ class UserStart:
                 buttons=buttons
             )
 
+            await event.respond("درخواست شما برای آپلود فایل ارسال شد. نتیجه به زودی به شما اعلام خواهد شد.")
+            logger.debug(f"Upload request notification sent for user {user_id}")
+
+        except Exception as e:
+
     async def support_user(self, event):
         await event.respond(
             "پیام خود را بفرستید:",
