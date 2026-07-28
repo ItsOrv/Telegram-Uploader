@@ -183,9 +183,12 @@ class UserStart:
         logger.info(f"Support request from user {user_id}")
 
         await event.respond(
-            "پیام خود را بفرستید:",
-            buttons=[Button.inline("انصراف", b"cancel")]
+            self.constants.SUPPORT_PROMPT,
+            buttons=[Button.inline(self.constants.CANCEL_COMMAND, b"cancel")]
         )
+        self.bot.add_event_handler(
+            self._handle_support_message,
+            events.NewMessage(chats=event.chat_id, incoming=True)
 
     async def cancel(self, event):
         await event.edit(
