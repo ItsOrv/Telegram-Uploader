@@ -189,6 +189,11 @@ class UserStart:
         self.bot.add_event_handler(
             self._handle_support_message,
             events.NewMessage(chats=event.chat_id, incoming=True)
+        )
+        logger.debug(f"Support handler added for user {user_id}")
+
+    async def _handle_support_message(self, event):
+        message = event.message
 
     async def cancel(self, event):
         await event.edit(
