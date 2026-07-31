@@ -194,6 +194,11 @@ class UserStart:
 
     async def _handle_support_message(self, event):
         message = event.message
+        user_id = event.sender_id
+        logger.info(f"Support message received from user {user_id}: {message.message}")
+
+        try:
+            await self.bot.send_message(
 
     async def cancel(self, event):
         await event.edit(
