@@ -205,6 +205,11 @@ class UserStart:
             await event.respond(self.constants.SUPPORT_MESSAGE_SENT)
             logger.debug(f"Support message forwarded for user {user_id}")
 
+        except Exception as e:
+            logger.error(f"Error handling support message from user {user_id}: {e}", exc_info=True)
+            await event.respond(self.constants.ERROR_MESSAGE)
+        finally:
+
     async def cancel(self, event):
         await event.edit(
             "لغو شد.",
