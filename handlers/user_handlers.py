@@ -216,4 +216,8 @@ class UserStart:
         user_id = event.sender_id
         logger.info(f"Cancel command from user {user_id}")
 
-        )
+        try:
+            if user_id == self.config.super_admin_id:
+                logger.debug("Returning to super admin panel")
+                await event.edit(
+                    self.constants.CANCEL_COMMAND,
