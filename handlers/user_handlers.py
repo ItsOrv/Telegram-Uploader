@@ -221,3 +221,8 @@ class UserStart:
                 logger.debug("Returning to super admin panel")
                 await event.edit(
                     self.constants.CANCEL_COMMAND,
+                    buttons=self.keyboards.get_super_admin_panel_buttons()
+                )
+            elif self.is_admin(user_id):
+                logger.debug("Returning to admin panel")
+                await event.edit(
