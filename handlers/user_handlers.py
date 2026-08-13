@@ -241,3 +241,7 @@ class UserStart:
                 self._handle_support_message,
                 events.NewMessage(chats=event.chat_id, incoming=True)
             )
+            logger.debug(f"All handlers removed for user {user_id}")
+
+        except Exception as e:
+            logger.error(f"Error handling cancel command for user {user_id}: {e}", exc_info=True)
