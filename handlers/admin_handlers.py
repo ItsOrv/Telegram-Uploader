@@ -5,11 +5,14 @@ from telethon.tl.types import ChannelParticipantsAdmins
 from config.constants import Constants
 from utils.keyboards import Keyboards
 from utils.bot_utils import BotUtils
+from config.db_manager import DatabaseManager
+from utils.security import require_roles, UserRole
+from utils.save import Save
 from config.logger_config import logger
-from utils.keyboards import Keyboards
 
 class AdminHandlers:
     def __init__(self, bot, config, db):
+        logger.info("Initializing AdminHandlers")
         self.bot = bot
         self.config = config
         self.db = db
