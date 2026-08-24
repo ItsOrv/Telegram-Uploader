@@ -44,6 +44,11 @@ class AdminHandlers:
     @require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def set_backup_group(self, event):
         group_id = event.chat_id
+        admin_id = event.sender_id
+        logger.info(f"Setting backup group {group_id} for admin {admin_id}")
+        self.bot_utils.save_group(admin_id, group_id, "backup")
+        await event.respond(Constants.SET_BACKUP_GROUP_SUCCESS)
+        logger.debug(f"Backup group set successfully for admin {admin_id}")
     async def handle_admin_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
