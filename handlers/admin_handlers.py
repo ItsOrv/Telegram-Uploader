@@ -49,17 +49,20 @@ class AdminHandlers:
         self.bot_utils.save_group(admin_id, group_id, "backup")
         await event.respond(Constants.SET_BACKUP_GROUP_SUCCESS)
         logger.debug(f"Backup group set successfully for admin {admin_id}")
+
+    @require_roles(UserRole.ADMIN)
     async def handle_admin_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
-        logger.info(f"Admin command: {command} from {user_id}")
+        logger.info(f"Admin command received: {command} from user {user_id}")
 
         if command == "upload_file_admin":
             await self.upload_file_admin(event)
         elif command == "delete_file_admin":
             await self.delete_file_admin(event)
         elif command == "back_to_admin_panel":
-            await event.edit("پنل مدیریت", buttons=self.keyboards.get_admin_panel_buttons())
+            await event.edit(
+                self.constants.ADMIN_PANEL_MESSAGE,
 
     async def upload_file_admin(self, event):
         admin_id = event.sender_id
