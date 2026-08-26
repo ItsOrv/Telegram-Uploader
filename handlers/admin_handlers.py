@@ -63,10 +63,14 @@ class AdminHandlers:
         elif command == "back_to_admin_panel":
             await event.edit(
                 self.constants.ADMIN_PANEL_MESSAGE,
+                buttons=self.keyboards.get_admin_panel_buttons()
+            )
+        logger.debug(f"Admin command {command} handled for user {user_id}")
 
+    @require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     async def upload_file_admin(self, event):
         admin_id = event.sender_id
-        if not self.db.is_admin(admin_id):
+        logger.info(f"File upload initiated by admin {admin_id}")
             await event.edit("شما دسترسی ندارید.")
             return
 
