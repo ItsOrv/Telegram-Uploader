@@ -91,6 +91,11 @@ class AdminHandlers:
                 except Exception as e:
                     logger.error(f"Error saving file: {e}", exc_info=True)
                     await file_event.respond(self.constants.ERROR_MESSAGE)
+            self.bot.remove_event_handler(handle_file)
+
+        self.bot.add_event_handler(handle_file, events.NewMessage(
+            chats=event.chat_id, incoming=True
+        ))
     async def delete_file_admin(self, event):
         await event.edit("هش فایل را ارسال کنید:")
 
