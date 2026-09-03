@@ -96,8 +96,13 @@ class AdminHandlers:
         self.bot.add_event_handler(handle_file, events.NewMessage(
             chats=event.chat_id, incoming=True
         ))
+
+    @require_roles(UserRole.ADMIN)
     async def delete_file_admin(self, event):
         await event.edit("هش فایل را ارسال کنید:")
+
+    async def cancel(self, event):
+        await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
 
     async def add_required_channel(self, event):
         await event.edit("یوزرنیم کانال را ارسال کنید:")
