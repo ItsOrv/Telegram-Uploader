@@ -4,7 +4,11 @@ from dotenv import load_dotenv
 from .logger_config import logger
 
 class Config:
-    def __init__(self):
+    """Configuration handler for Telegram Uploader.
+
+    Loads and validates environment variables required for the application.
+    """
+
         load_dotenv()
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
