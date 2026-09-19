@@ -20,6 +20,11 @@ class Config:
         self._super_admin_id = None
         self._delete_delay = None
         self._db_config = {}
+        self._proxy = {}
+        self._session_file = None
+        self._log_file = None
+        self._max_file_size = None
+        self._max_send_count_per_user = None
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
