@@ -25,6 +25,11 @@ class Config:
         self._log_file = None
         self._max_file_size = None
         self._max_send_count_per_user = None
+        self._max_send_count_per_group = None
+        self._allowed_file_types = []
+        self._required_channels = []
+        self._log_level = None
+        self.validate_config()
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
