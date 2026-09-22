@@ -30,6 +30,11 @@ class Config:
         self._required_channels = []
         self._log_level = None
         self.validate_config()
+        logger.info("Configuration initialized successfully")
+
+    def validate_config(self) -> None:
+        """Validate that all required configuration values are present."""
+        required_vars = [
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
