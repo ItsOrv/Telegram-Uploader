@@ -40,6 +40,11 @@ class Config:
             'BOT_TOKEN',
             'SUPER_ADMIN_ID'
         ]
+
+        for var in required_vars:
+            if not os.getenv(var):
+                raise ValueError(f"Missing required environment variable: {var}")
+
         self._api_id = int(os.getenv('API_ID'))
         self._api_hash = os.getenv('API_HASH')
         self._bot_token = os.getenv('BOT_TOKEN')
