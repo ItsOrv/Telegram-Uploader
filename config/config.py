@@ -80,11 +80,10 @@ class Config:
         self._max_send_count_per_group = int(os.getenv('MAX_SEND_COUNT_PER_GROUP', 1000))
         self._allowed_file_types = os.getenv('ALLOWED_FILE_TYPES', '').split(',')
         self._required_channels = os.getenv('REQUIRED_CHANNELS', '').split(',')
+
+        # Logging configuration
         self._log_level = os.getenv('LOG_LEVEL', 'INFO')
 
-    def validate_config(self):
-        required = ['API_ID', 'API_HASH', 'BOT_TOKEN', 'SUPER_ADMIN_ID']
-        for var in required:
             if not os.getenv(var):
                 raise ValueError(f"Missing required env var: {var}")
 
