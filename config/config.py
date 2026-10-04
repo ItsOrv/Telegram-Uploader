@@ -84,15 +84,12 @@ class Config:
         # Logging configuration
         self._log_level = os.getenv('LOG_LEVEL', 'INFO')
 
-            if not os.getenv(var):
-                raise ValueError(f"Missing required env var: {var}")
-
     @property
-    def api_id(self):
+    def api_id(self) -> int:
         return self._api_id
 
     @property
-    def api_hash(self):
+    def api_hash(self) -> str:
         return self._api_hash
 
     @property
