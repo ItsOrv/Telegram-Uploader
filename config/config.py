@@ -93,23 +93,23 @@ class Config:
         return self._api_hash
 
     @property
-    def bot_token(self):
+    def bot_token(self) -> str:
         return self._bot_token
 
     @property
-    def super_admin_id(self):
+    def super_admin_id(self) -> int:
         return self._super_admin_id
 
     @property
-    def delete_delay(self):
+    def delete_delay(self) -> int:
         return self._delete_delay
 
     @property
-    def mysql_host(self):
+    def mysql_host(self) -> str:
         return self._db_config['host']
 
     @property
-    def mysql_port(self):
+    def mysql_port(self) -> int:
         return self._db_config['port']
 
     @property
