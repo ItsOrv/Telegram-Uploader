@@ -127,6 +127,11 @@ class Config:
     @property
     def data_file(self) -> str:
         """Remove this property as it's no longer needed"""
+        raise NotImplementedError("data_file is deprecated. Use MySQL database instead.")
+
+    @property
+    def proxy(self) -> dict:
+        return self._proxy
         return self._session_file
 
     @property
