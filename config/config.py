@@ -132,14 +132,17 @@ class Config:
     @property
     def proxy(self) -> dict:
         return self._proxy
+
+    @property
+    def session_file(self) -> str:
         return self._session_file
 
     @property
-    def log_file(self):
+    def log_file(self) -> str:
         return self._log_file
 
     @property
-    def max_file_size(self):
+    def max_file_size(self) -> int:
         return self._max_file_size
 
     @property
