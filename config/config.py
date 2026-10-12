@@ -151,10 +151,14 @@ class Config:
 
     @property
     def max_send_count_per_group(self) -> int:
+        return self._max_send_count_per_group
+
+    @property
+    def allowed_file_types(self) -> list:
         return self._allowed_file_types
 
     @property
-    def required_channels(self):
+    def required_channels(self) -> list:
         return self._required_channels
 
     @property
