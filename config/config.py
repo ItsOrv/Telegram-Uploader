@@ -162,12 +162,8 @@ class Config:
         return self._required_channels
 
     @property
-    def log_level(self):
+    def log_level(self) -> str:
         return self._log_level
-
-    @property
-    def bot_username(self):
-        return getattr(self, '_bot_username', None)
 
     @bot_username.setter
     def bot_username(self, value):
