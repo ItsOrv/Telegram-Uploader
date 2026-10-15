@@ -164,7 +164,3 @@ class Config:
     @property
     def log_level(self) -> str:
         return self._log_level
-
-    @bot_username.setter
-    def bot_username(self, value):
-        self._bot_username = value
