@@ -1,13 +1,17 @@
 import json
 import hashlib
-import json
+from config.db_manager import DatabaseManager
 from config.logger_config import logger
 
 class Save:
     def __init__(self, bot, config, db):
+        logger.info("Initializing Save utility")
         self.bot = bot
         self.config = config
         self.db = db
+        logger.debug("Save utility initialized successfully")
+
+    def get_file_caption(self, original_caption: str = None) -> str:
 
     async def save_file_to_group(self, message, user_id):
         try:
