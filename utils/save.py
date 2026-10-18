@@ -12,6 +12,11 @@ class Save:
         logger.debug("Save utility initialized successfully")
 
     def get_file_caption(self, original_caption: str = None) -> str:
+        """Get complete caption with default text."""
+        default_caption = self.db.get_config('default_caption')
+        default_text = default_caption.get('value', '') if default_caption else ''
+
+        if original_caption:
 
     async def save_file_to_group(self, message, user_id):
         try:
