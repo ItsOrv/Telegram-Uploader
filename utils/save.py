@@ -17,16 +17,20 @@ class Save:
         default_text = default_caption.get('value', '') if default_caption else ''
 
         if original_caption:
+            return f"{original_caption}\n\n{default_text}"
+        return default_text
 
     async def save_file_to_group(self, message, user_id):
+        """Save file to group and database."""
         try:
             file = message.file
             admin_info = self.db.get_admin(user_id)
 
             if not admin_info or not admin_info.get('group_id'):
-                raise ValueError("group not set")
+                raise ValueError("گروه مورد نظر یافت نشد. لطفا ابتدا گروه را تنظیم کنید.")
 
             group_id = admin_info['group_id']
+            backup_group_id = admin_info.get('group_backup_id')
             sent_message = await self.bot.send_file(group_id, file)
 
             file_id = str(sent_message.id)
