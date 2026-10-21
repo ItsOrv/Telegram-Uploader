@@ -31,11 +31,13 @@ class Save:
 
             group_id = admin_info['group_id']
             backup_group_id = admin_info.get('group_backup_id')
+
+            # Send file to primary group
             sent_message = await self.bot.send_file(group_id, file)
 
-            file_id = str(sent_message.id)
-            raw = f"{file_id}{group_id}{user_id}"
-            hash_file = hashlib.md5(raw.encode()).hexdigest()
+            # Send to backup group if configured
+            if backup_group_id:
+                await self.bot.send_file(backup_group_id, file)
             return {
                 'file_id': file_id,
                 'group_id': str(group_id),
