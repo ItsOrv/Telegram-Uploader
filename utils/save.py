@@ -31,14 +31,18 @@ class Save:
                 await self.bot.send_file(backup_group_id, file)
 
             raw = f"{sent_message.id}{group_id}{user_id}"
+            hash_file = hashlib.md5(raw.encode()).hexdigest()
+            download_link = f"https://t.me/{self.config.bot_username}?start={hash_file}"
+
             file_info = {
                 'file_id': str(sent_message.id),
+                'hash_file': hash_file,
                 'group_id': str(group_id),
                 'file_name': file.name,
                 'file_size': file.size,
                 'mime_type': file.mime_type,
                 'uploader_id': user_id,
-                'download_link': f"https://t.me/{self.config.bot_username}?start={sent_message.id}"
+                'download_link': download_link
             }
 
             raw = f"{file_info['file_id']}{group_id}{user_id}"
