@@ -45,13 +45,9 @@ class Save:
                 'download_link': download_link
             }
 
-            raw = f"{file_info['file_id']}{group_id}{user_id}"
-            hash_file = hashlib.md5(raw.encode()).hexdigest()
-            file_info['hash_file'] = hash_file
-
             self.db.add_file(
                 file_id=file_info['file_id'],
-                user_id=user_id,
+                hash_file=hash_file,
                 file_name=file_info['file_name'],
                 file_size=file_info['file_size'],
                 mime_type=file_info['mime_type'],
