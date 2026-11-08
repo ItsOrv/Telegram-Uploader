@@ -124,6 +124,12 @@ class DatabaseManager:
         result = self.execute_query("SELECT * FROM files WHERE hash_file = %s", (file_hash,))
         return result[0] if result else None
 
+    def delete_file(self, file_hash):
+        row = self.get_file_by_hash(file_hash)
+        if not row:
+            raise ValueError("file not found")
+        self.execute_query("DELETE FROM files WHERE hash_file = %s", (file_hash,))
+        return row
     def add_file_download(self, user_id, file_id):
         self.execute_query("INSERT INTO downloaded_files (user_id, file_id) VALUES (%s, %s)",
                           (user_id, file_id))
