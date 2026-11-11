@@ -186,6 +186,9 @@ class DatabaseManager:
                 try:
                     _, err = proc.communicate(timeout=timeout)
                 except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.communicate()
+                    raise Exception(f"mysqldump timed out after {timeout}s")
                 if proc.returncode != 0:
                     raise Exception(f"mysqldump failed: {err}")
             return backup_path
