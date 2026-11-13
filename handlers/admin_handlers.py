@@ -105,6 +105,11 @@ class AdminHandlers:
         await event.edit("هش فایل را برای حذف ارسال کنید:")
 
         async def handle_hash(hash_event):
+            file_hash = (hash_event.text or "").strip()
+            try:
+                await asyncio.wait_for(self._delete_file_by_hash(file_hash),
+                                       timeout=FILE_DELETE_TIMEOUT)
+                await hash_event.respond("فایل حذف شد.")
 
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
