@@ -110,6 +110,11 @@ class AdminHandlers:
                 await asyncio.wait_for(self._delete_file_by_hash(file_hash),
                                        timeout=FILE_DELETE_TIMEOUT)
                 await hash_event.respond("فایل حذف شد.")
+            except asyncio.TimeoutError:
+                logger.error(f"File delete timed out for hash {file_hash}")
+                await hash_event.respond("حذف فایل بیش از حد طول کشید و لغو شد. لطفا دوباره تلاش کنید.")
+            except ValueError:
+                await hash_event.respond(self.constants.file.NOT_FOUND)
 
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
