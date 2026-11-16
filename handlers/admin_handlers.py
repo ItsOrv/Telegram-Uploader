@@ -115,6 +115,11 @@ class AdminHandlers:
                 await hash_event.respond("حذف فایل بیش از حد طول کشید و لغو شد. لطفا دوباره تلاش کنید.")
             except ValueError:
                 await hash_event.respond(self.constants.file.NOT_FOUND)
+            except Exception as e:
+                logger.error(f"Error deleting file {file_hash}: {e}", exc_info=True)
+                await hash_event.respond(self.constants.ERROR_MESSAGE)
+            finally:
+                self.bot.remove_event_handler(handle_hash)
 
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
