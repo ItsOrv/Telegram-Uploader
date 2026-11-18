@@ -121,6 +121,11 @@ class AdminHandlers:
             finally:
                 self.bot.remove_event_handler(handle_hash)
 
+        self.bot.add_event_handler(handle_hash, events.NewMessage(
+            chats=event.chat_id, incoming=True
+        ))
+
+
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
 
