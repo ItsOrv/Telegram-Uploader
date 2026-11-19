@@ -125,6 +125,11 @@ class AdminHandlers:
             chats=event.chat_id, incoming=True
         ))
 
+    async def _delete_file_by_hash(self, file_hash):
+        loop = asyncio.get_event_loop()
+        row = await loop.run_in_executor(None, self.db.delete_file, file_hash)
+        try:
+            await self.bot.delete_messages(int(row['group_id']), int(row['file_id']))
 
     async def cancel(self, event):
         await event.edit("لغو شد.", buttons=self.keyboards.get_admin_panel_buttons())
