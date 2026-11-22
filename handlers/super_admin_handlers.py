@@ -2,6 +2,9 @@ import asyncio
 from telethon import events, Button
 from config.logger_config import logger
 from utils.keyboards import Keyboards
+from utils.security import require_roles, UserRole
+
+DB_EXPORT_TIMEOUT = 60
 
 class SuperAdminHandlers:
     def __init__(self, bot, config, admin_handlers, db):
@@ -11,11 +14,11 @@ class SuperAdminHandlers:
         self.db = db
         self.keyboards = Keyboards(config)
 
+    @require_roles(UserRole.SUPER_ADMIN)
     async def handle_super_admin_commands(self, event):
         command = event.data.decode('utf-8')
         user_id = event.sender_id
         logger.info(f"Super admin command: {command} from {user_id}")
-
         if user_id != self.config.super_admin_id:
             return
 
