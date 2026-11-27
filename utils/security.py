@@ -36,6 +36,7 @@ def require_roles(*required_roles):
                     return await func(self, event, *args, **kwargs)
                 else:
                     await event.respond("شما دسترسی لازم برای این عملیات را ندارید.")
+                    await _notify_super_admin(self, event, func.__name__, user_id, user_role, required_roles)
                     return None
             except Exception as e:
                 logger.error(f"Error checking user access: {e}", exc_info=True)
@@ -43,6 +44,10 @@ def require_roles(*required_roles):
                 return None
         return wrapper
     return decorator
+
+async def _notify_super_admin(handler, event, func_name, user_id, user_role, required_roles):
+    """Send a security alert to the super admin on an unauthorized handler call."""
+    try:
 
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
