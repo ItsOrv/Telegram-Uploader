@@ -48,6 +48,11 @@ def require_roles(*required_roles):
 async def _notify_super_admin(handler, event, func_name, user_id, user_role, required_roles):
     """Send a security alert to the super admin on an unauthorized handler call."""
     try:
+        super_admin_id = handler.config.super_admin_id
+        if user_id == super_admin_id:
+            return
+        needed = ", ".join(r.name for r in required_roles)
+        try:
 
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
