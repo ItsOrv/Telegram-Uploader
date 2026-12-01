@@ -58,6 +58,11 @@ async def _notify_super_admin(handler, event, func_name, user_id, user_role, req
             command = getattr(getattr(event, 'message', None), 'message', func_name)
         alert = (
             "هشدار امنیتی: فراخوانی غیرمجاز\n"
+            f"کاربر: {user_id}\n"
+            f"رول کاربر: {user_role.name}\n"
+            f"هندلر: {func_name}\n"
+            f"دستور: {command}\n"
+            f"رول لازم: {needed}"
 
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
