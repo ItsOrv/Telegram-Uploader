@@ -63,6 +63,11 @@ async def _notify_super_admin(handler, event, func_name, user_id, user_role, req
             f"هندلر: {func_name}\n"
             f"دستور: {command}\n"
             f"رول لازم: {needed}"
+        )
+        await handler.bot.send_message(super_admin_id, alert)
+        logger.warning(f"Unauthorized call to {func_name} by {user_id} ({user_role.name}); super admin alerted")
+    except Exception as e:
+        logger.error(f"Failed to send security alert: {e}", exc_info=True)
 
 async def check_user_access(db, user_id: int) -> UserRole:
     try:
